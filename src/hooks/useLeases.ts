@@ -1,9 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { leaseRepository } from '../api/repositories';
-import type { Database } from '@/shared/lib/database.types';
 
-type LeaseInsert = Database['public']['Tables']['leases']['Insert'];
-type LeaseUpdate = Database['public']['Tables']['leases']['Update'];
+// Types alignés sur ceux attendus par le repository
+type LeaseInsert = Parameters<typeof leaseRepository.create>[0];
+type LeaseUpdate = Parameters<typeof leaseRepository.update>[1];
 
 export function useLease(id: string | undefined) {
   return useQuery({

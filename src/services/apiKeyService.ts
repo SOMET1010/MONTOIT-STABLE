@@ -109,11 +109,11 @@ class ApiKeyService {
 
   async sendEmail(to: string, template: string, data: any): Promise<boolean> {
     try {
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-email`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/send-email`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({ to, template, data })
       });
@@ -133,11 +133,11 @@ class ApiKeyService {
 
   async sendSMS(phoneNumber: string, message: string): Promise<boolean> {
     try {
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-sms`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/send-sms`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({ phoneNumber, message })
       });
@@ -162,11 +162,11 @@ class ApiKeyService {
     reference: string
   ): Promise<{ success: boolean; transactionId?: string; error?: string }> {
     try {
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/mobile-money-payment`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/mobile-money-payment`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({ provider, phoneNumber, amount, reference })
       });

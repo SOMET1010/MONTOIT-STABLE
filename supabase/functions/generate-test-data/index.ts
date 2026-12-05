@@ -25,7 +25,7 @@ async function getRandomIvoirianName(supabase: any, gender: string | null = null
   return data;
 }
 
-async function callAzureOpenAI(messages: any[], operation: string = 'generate') {
+async function callAzureOpenAI(messages: any[], _operation: string = 'generate') {
   const endpoint = Deno.env.get('AZURE_OPENAI_ENDPOINT');
   const apiKey = Deno.env.get('AZURE_OPENAI_API_KEY');
   const deploymentName = Deno.env.get('AZURE_OPENAI_DEPLOYMENT_NAME');
@@ -128,7 +128,7 @@ Génère un profil complet et cohérent en JSON strictement conforme à cette st
   try {
     const cleanedResponse = aiResponse.content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
     aiData = JSON.parse(cleanedResponse);
-  } catch (e) {
+  } catch (_e) {
     console.error('Failed to parse AI response:', aiResponse.content);
     throw new Error('Invalid JSON from AI');
   }
@@ -219,7 +219,7 @@ Retourne un JSON avec cette structure exacte:
   try {
     const cleanedResponse = aiResponse.content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
     property = JSON.parse(cleanedResponse);
-  } catch (e) {
+  } catch (_e) {
     console.error('Failed to parse AI response:', aiResponse.content);
     throw new Error('Invalid JSON from AI');
   }

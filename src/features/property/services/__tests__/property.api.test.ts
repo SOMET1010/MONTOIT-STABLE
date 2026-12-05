@@ -47,13 +47,16 @@ describe('propertyApi', () => {
         { id: '1', title: 'Appartement Abidjan', city: 'Abidjan' },
       ];
 
+      // Le query builder Supabase est chaînable et « thenable » : les filtres s'appliquent après order().
       const chainMock = {
-        select: vi.fn().mockReturnThis(),
-        eq: vi.fn().mockReturnThis(),
-        order: vi.fn().mockResolvedValue({ data: mockProperties, error: null }),
+        select: vi.fn(),
+        eq: vi.fn(),
+        order: vi.fn(),
+        then: (resolve: (value: unknown) => unknown) => resolve({ data: mockProperties, error: null }),
       };
       chainMock.select.mockReturnValue(chainMock);
       chainMock.eq.mockReturnValue(chainMock);
+      chainMock.order.mockReturnValue(chainMock);
 
       (supabase.from as any).mockReturnValue(chainMock);
 
@@ -69,14 +72,16 @@ describe('propertyApi', () => {
       ];
 
       const chainMock = {
-        select: vi.fn().mockReturnThis(),
-        gte: vi.fn().mockReturnThis(),
-        lte: vi.fn().mockReturnThis(),
-        order: vi.fn().mockResolvedValue({ data: mockProperties, error: null }),
+        select: vi.fn(),
+        gte: vi.fn(),
+        lte: vi.fn(),
+        order: vi.fn(),
+        then: (resolve: (value: unknown) => unknown) => resolve({ data: mockProperties, error: null }),
       };
       chainMock.select.mockReturnValue(chainMock);
       chainMock.gte.mockReturnValue(chainMock);
       chainMock.lte.mockReturnValue(chainMock);
+      chainMock.order.mockReturnValue(chainMock);
 
       (supabase.from as any).mockReturnValue(chainMock);
 
@@ -131,12 +136,13 @@ describe('propertyApi', () => {
   describe('create', () => {
     it('should create a new property', async () => {
       const newProperty = {
+        owner_id: 'owner-1',
         title: 'Nouveau Appartement',
-        type: 'apartment' as const,
-        price: 150000,
+        property_type: 'appartement' as const,
+        monthly_rent: 150000,
         city: 'Abidjan',
         address: '123 Rue Test',
-        area: 75,
+        surface_area: 75,
       };
 
       const createdProperty = { id: '1', ...newProperty };
@@ -161,7 +167,7 @@ describe('propertyApi', () => {
 
   describe('update', () => {
     it('should update a property', async () => {
-      const updates = { price: 180000, status: 'available' as const };
+      const updates = { monthly_rent: 180000, status: 'disponible' as const };
       const updatedProperty = { id: '1', title: 'Appartement 1', ...updates };
 
       const mockUpdate = vi.fn().mockReturnThis();
@@ -245,8 +251,9 @@ describe('propertyApi', () => {
 
     it('should count properties with filters', async () => {
       const chainMock = {
-        select: vi.fn().mockReturnThis(),
-        eq: vi.fn().mockResolvedValue({ count: 10, error: null }),
+        select: vi.fn(),
+        eq: vi.fn(),
+        then: (resolve: (value: unknown) => unknown) => resolve({ count: 10, error: null }),
       };
       chainMock.select.mockReturnValue(chainMock);
       chainMock.eq.mockReturnValue(chainMock);

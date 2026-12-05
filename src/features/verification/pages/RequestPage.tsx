@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/app/providers/AuthProvider';
 import { supabase } from '@/services/supabase/client';
-import { Shield, Upload, CheckCircle, XCircle, Clock, AlertCircle, FileText, Camera, Loader } from 'lucide-react';
+import { Shield, Upload, CheckCircle, AlertCircle, FileText } from 'lucide-react';
 import Header from '@/app/layout/Header';
 import Footer from '@/app/layout/Footer';
 import { apiKeyService } from '@/services/apiKeyService';
@@ -24,7 +24,6 @@ export default function VerificationRequest() {
   const { user, profile } = useAuth();
   const [verification, setVerification] = useState<VerificationData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [uploading, setUploading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
@@ -33,11 +32,6 @@ export default function VerificationRequest() {
   const [cnamNumber, setCnamNumber] = useState('');
   const [oneciFile, setOneciFile] = useState<File | null>(null);
   const [cnamFile, setCnamFile] = useState<File | null>(null);
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [dateOfBirth, setDateOfBirth] = useState('');
-  const [verifyingONECI, setVerifyingONECI] = useState(false);
-  const [verifyingCNAM, setVerifyingCNAM] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -94,7 +88,7 @@ export default function VerificationRequest() {
     const fileExt = file.name.split('.').pop();
     const fileName = `${user?.id}/${type}_${Date.now()}.${fileExt}`;
 
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from('verification-documents')
       .upload(fileName, file);
 
@@ -107,94 +101,7 @@ export default function VerificationRequest() {
     return urlData.publicUrl;
   };
 
-  const verifyONECI = async () => {
-    if (!oneciNumber || !firstName || !lastName || !dateOfBirth) {
-      setError('Veuillez remplir tous les champs pour la vérification ONECI');
-      return;
-    }
 
-    setVerifyingONECI(true);
-    setError('');
-
-    try {
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/oneci-verification`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
-        },
-        body: JSON.stringify({
-          cniNumber: oneciNumber,
-          firstName,
-          lastName,
-          dateOfBirth,
-          userId: user?.id
-        })
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.error || 'Erreur de vérification ONECI');
-      }
-
-      if (result.verified) {
-        setSuccess('✅ CNI vérifiée avec succès par ONECI');
-        await loadVerificationData();
-      } else {
-        setError('❌ La vérification ONECI a échoué. Vérifiez vos informations.');
-      }
-    } catch (err: any) {
-      console.error('ONECI verification error:', err);
-      setError(err.message || 'Erreur lors de la vérification ONECI');
-    } finally {
-      setVerifyingONECI(false);
-    }
-  };
-
-  const verifyCNAM = async () => {
-    if (!cnamNumber || !firstName || !lastName) {
-      setError('Veuillez remplir tous les champs pour la vérification CNAM');
-      return;
-    }
-
-    setVerifyingCNAM(true);
-    setError('');
-
-    try {
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/cnam-verification`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
-        },
-        body: JSON.stringify({
-          cnamNumber,
-          firstName,
-          lastName,
-          userId: user?.id
-        })
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.error || 'Erreur de vérification CNAM');
-      }
-
-      if (result.verified) {
-        setSuccess('✅ CNAM vérifié avec succès');
-        await loadVerificationData();
-      } else {
-        setError('❌ La vérification CNAM a échoué. Vérifiez vos informations.');
-      }
-    } catch (err: any) {
-      console.error('CNAM verification error:', err);
-      setError(err.message || 'Erreur lors de la vérification CNAM');
-    } finally {
-      setVerifyingCNAM(false);
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -270,18 +177,6 @@ export default function VerificationRequest() {
     }
   };
 
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case 'verifie':
-        return <CheckCircle className="w-6 h-6 text-green-600" />;
-      case 'rejete':
-        return <XCircle className="w-6 h-6 text-red-600" />;
-      case 'en_attente':
-        return <Clock className="w-6 h-6 text-yellow-600" />;
-      default:
-        return <AlertCircle className="w-6 h-6 text-gray-600" />;
-    }
-  };
 
   const getStatusBadge = (status: string) => {
     const styles = {

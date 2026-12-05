@@ -59,7 +59,7 @@ serve(async (req) => {
         .single();
 
       // Get search history
-      const { data: history } = await supabase
+      const { data: _history } = await supabase
         .from('search_history')
         .select('*')
         .eq('user_id', userId)

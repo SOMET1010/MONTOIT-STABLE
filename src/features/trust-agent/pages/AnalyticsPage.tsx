@@ -256,8 +256,6 @@ export default function TrustAgentAnalytics() {
             <div className="h-80">
               <SimpleBarChart
                 data={validationsChart}
-                dataKeys={['Approuvées', 'Rejetées']}
-                colors={['#10b981', '#ef4444']}
               />
             </div>
           </div>
@@ -267,7 +265,6 @@ export default function TrustAgentAnalytics() {
             <div className="h-80">
               <SimpleLineChart
                 data={disputesChart}
-                dataKey="value"
                 color="#3b82f6"
               />
             </div>
@@ -363,7 +360,7 @@ function MetricCard({ icon: Icon, label, value, subtitle, color }: any) {
 
   return (
     <div className="bg-white rounded-lg shadow-md p-6">
-      <Icon className={`w-8 h-8 bg-gradient-to-r ${colors[color]} text-white p-1.5 rounded-lg mb-3`} />
+      <Icon className={`w-8 h-8 bg-gradient-to-r ${colors[color as keyof typeof colors]} text-white p-1.5 rounded-lg mb-3`} />
       <p className="text-3xl font-bold text-gray-900 mb-1">{value}</p>
       <p className="text-sm text-gray-600 mb-1">{label}</p>
       <p className="text-xs text-gray-500">{subtitle}</p>
@@ -388,7 +385,7 @@ function ProgressBar({ label, value, color, target }: any) {
       </div>
       <div className="w-full bg-gray-200 rounded-full h-2">
         <div
-          className={`h-2 rounded-full ${colors[color]} transition-all`}
+          className={`h-2 rounded-full ${colors[color as keyof typeof colors]} transition-all`}
           style={{ width: `${percentage}%` }}
         />
       </div>

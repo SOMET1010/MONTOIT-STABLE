@@ -2,7 +2,8 @@ import { MapPin, Bed, Bath, Home, Heart } from 'lucide-react';
 import { PropertyCardSkeleton } from '@/shared/ui/Skeleton';
 import type { Database } from '@/shared/lib/database.types';
 
-type Property = Database['public']['Tables']['properties']['Row'];
+// `area` n'existe pas dans le type généré (colonne surface_area) : lu tel quel, affichage inchangé.
+type Property = Database['public']['Tables']['properties']['Row'] & { area?: number | null };
 
 interface SearchResultsProps {
   properties: Property[];

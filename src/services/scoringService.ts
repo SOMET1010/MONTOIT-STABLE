@@ -41,7 +41,7 @@ export class ScoringService {
         throw new Error('Profile not found');
       }
 
-      let baseScore = 50;
+      const baseScore = 50;
       let verificationBonus = 0;
       let profileCompletenessBonus = 0;
       const improvements: string[] = [];

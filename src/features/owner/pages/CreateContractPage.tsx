@@ -51,7 +51,6 @@ export default function CreateContract() {
   const [searchEmail, setSearchEmail] = useState('');
   const [searchingTenant, setSearchingTenant] = useState(false);
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
-  const [showPreview, setShowPreview] = useState(false);
 
   const [formData, setFormData] = useState({
     template_id: '',
@@ -344,7 +343,7 @@ export default function CreateContract() {
                   {searchingTenant ? 'Recherche...' : 'Rechercher'}
                 </button>
               </div>
-              {tenants.length > 0 && (
+              {tenants[0] && (
                 <div className={`mt-3 p-3 rounded-lg border ${tenants[0].identity_verified ? 'bg-green-50 border-green-200' : 'bg-yellow-50 border-yellow-200'}`}>
                   <p className={`text-sm font-semibold ${tenants[0].identity_verified ? 'text-green-800' : 'text-yellow-800'}`}>
                     Locataire trouvé :

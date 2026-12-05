@@ -3,10 +3,32 @@ import { useAuth } from '@/app/providers/AuthProvider';
 import { supabase } from '@/services/supabase/client';
 import { contractService } from '@/services/contractService';
 import {
-  FileText, Download, Eye, CheckCircle, Clock, AlertCircle,
-  FileSignature, Search, Filter, Calendar, MapPin
+  FileText, Download, Eye, CheckCircle, Clock, 
+  FileSignature, Search, Calendar, MapPin
 } from 'lucide-react';
-// TODO: Create SignatureStatusBadge component
+
+type SignatureStatus = 'fully_signed' | 'tenant_signed' | 'landlord_signed' | 'pending';
+
+// Badge minimal : le composant était référencé sans exister (ReferenceError au rendu de la liste).
+function SignatureStatusBadge({ status, isTenant, compact }: { status: SignatureStatus; isTenant: boolean; compact?: boolean }) {
+  const labels: Record<SignatureStatus, string> = {
+    fully_signed: 'Signé par les deux parties',
+    tenant_signed: isTenant ? 'Signé par vous' : 'Signé par le locataire',
+    landlord_signed: isTenant ? 'Signé par le propriétaire' : 'Signé par vous',
+    pending: 'En attente de signature',
+  };
+  const colors: Record<SignatureStatus, string> = {
+    fully_signed: 'bg-green-100 text-green-800',
+    tenant_signed: 'bg-blue-100 text-blue-800',
+    landlord_signed: 'bg-blue-100 text-blue-800',
+    pending: 'bg-yellow-100 text-yellow-800',
+  };
+  return (
+    <span className={`inline-flex items-center rounded-full font-medium ${compact ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm'} ${colors[status]}`}>
+      {labels[status]}
+    </span>
+  );
+}
 
 interface Contract {
   id: string;
@@ -81,7 +103,7 @@ export default function ContractsList() {
     }
   };
 
-  const getSignatureStatus = (contract: Contract) => {
+  const getSignatureStatus = (contract: Contract): SignatureStatus => {
     const isTenantSigned = !!contract.tenant_signed_at;
     const isLandlordSigned = !!contract.landlord_signed_at;
 

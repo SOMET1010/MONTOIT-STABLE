@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Languages, Globe, Check } from 'lucide-react';
-import { azureTranslatorService } from '@/services/azure/azureTranslatorService';
 
 interface Language {
   code: string;
@@ -57,8 +56,6 @@ export default function LanguageSelector({
         onLanguageChange(languageCode);
       }
 
-      await azureTranslatorService.setTargetLanguage(languageCode);
-
       const notification = document.createElement('div');
       notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-xl shadow-xl z-50 flex items-center space-x-2 animate-slide-down';
       notification.innerHTML = `
@@ -94,7 +91,7 @@ export default function LanguageSelector({
     }
   };
 
-  const currentLang = SUPPORTED_LANGUAGES.find(l => l.code === currentLanguage) || SUPPORTED_LANGUAGES[0];
+  const currentLang = SUPPORTED_LANGUAGES.find(l => l.code === currentLanguage) || SUPPORTED_LANGUAGES[0]!;
 
   return (
     <div className="relative">

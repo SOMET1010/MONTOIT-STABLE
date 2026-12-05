@@ -12,12 +12,10 @@ import {
   FileText,
   HelpCircle,
   Sparkles,
-  ChevronDown,
   Clock,
 } from 'lucide-react';
 import { chatbotService, ChatMessage as ChatMessageType, ChatConversation } from '@/services/chatbotService';
 import { useAuth } from '@/app/providers/AuthProvider';
-import { useNavigate } from 'react-router-dom';
 import ChatMessage from './ChatMessage';
 
 interface QuickAction {
@@ -85,7 +83,6 @@ export default function Chatbot() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const { user } = useAuth();
-  const navigate = useNavigate();
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });

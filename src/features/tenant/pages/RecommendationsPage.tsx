@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/app/providers/AuthProvider';
 import { recommendationEngine } from '@/services/ai/recommendationEngine';
-import { Sparkles, TrendingUp, Clock, Heart, MessageCircle, Eye, ChevronRight } from 'lucide-react';
+import { Sparkles, TrendingUp, Clock, Eye, ChevronRight, MapPin } from 'lucide-react';
 import type { Database } from '@/shared/lib/database.types';
 
-type Property = Database['public']['Tables']['properties']['Row'];
+type Property = Database['public']['Tables']['properties']['Row'] & {
+  views_count?: number | null;
+  rating?: number | null;
+};
 
 interface PropertyScore {
   property: Property;
@@ -59,7 +62,7 @@ export default function Recommendations() {
             <span>{Math.round(score)}% match</span>
           </div>
         )}
-        {property.status === 'available' && (
+        {(property.status as string) === 'available' && (
           <div className="absolute top-3 left-3 bg-green-500 text-white px-2 py-1 rounded text-xs font-semibold">
             Disponible
           </div>

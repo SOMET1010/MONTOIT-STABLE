@@ -7,7 +7,6 @@ import VoiceSearch, { parseVoiceQuery } from '../components/VoiceSearch';
 import { toast } from '@/shared/hooks/useToast';
 import { useLocalStorage } from '@/shared/hooks/useLocalStorage';
 import { useNavigate } from 'react-router-dom';
-import { Mic } from 'lucide-react';
 
 type Property = Database['public']['Tables']['properties']['Row'];
 type PropertyType = Database['public']['Tables']['properties']['Row']['property_type'];

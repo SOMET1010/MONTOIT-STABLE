@@ -22,12 +22,12 @@ interface DocumentSignature {
 export const signatureService = {
   async requestCertificate(data: CertificateRequest) {
     const response = await fetch(
-      `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/cryptoneo-signature`,
+      `${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/cryptoneo-signature`,
       {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({
           action: 'request_certificate',
@@ -49,12 +49,12 @@ export const signatureService = {
 
   async verifyOTP(data: OTPVerification) {
     const response = await fetch(
-      `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/cryptoneo-signature`,
+      `${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/cryptoneo-signature`,
       {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({
           action: 'verify_otp',
@@ -75,12 +75,12 @@ export const signatureService = {
 
   async signDocument(data: DocumentSignature) {
     const response = await fetch(
-      `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/cryptoneo-signature`,
+      `${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/cryptoneo-signature`,
       {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({
           action: 'sign_document',
@@ -101,12 +101,12 @@ export const signatureService = {
 
   async getUserCertificates(userId: string) {
     const response = await fetch(
-      `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/cryptoneo-signature`,
+      `${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/cryptoneo-signature`,
       {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({
           action: 'get_certificate',

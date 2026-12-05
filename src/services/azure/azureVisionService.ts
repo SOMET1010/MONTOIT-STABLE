@@ -58,8 +58,8 @@ class AzureVisionService {
       'computer_vision',
       'analyze_image',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'];
 
         const features = [
           'Categories',
@@ -122,8 +122,8 @@ class AzureVisionService {
       'computer_vision',
       'analyze_image',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'];
 
         const features = [
           'Categories',
@@ -187,8 +187,8 @@ class AzureVisionService {
       'computer_vision',
       'ocr',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'];
 
         const response = await fetch(
           `${endpoint}/vision/v3.2/read/analyze`,

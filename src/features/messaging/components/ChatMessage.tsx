@@ -13,7 +13,7 @@ function formatMessage(text: string): JSX.Element[] {
   const lines = text.split('\n');
   let keyCounter = 0;
 
-  lines.forEach((line, lineIndex) => {
+  lines.forEach((line) => {
     if (!line.trim()) {
       elements.push(<br key={`br-${keyCounter++}`} />);
       return;
@@ -37,17 +37,17 @@ function formatMessage(text: string): JSX.Element[] {
         elements.push(
           <div key={`ol-${keyCounter++}`} className="flex gap-2 my-1">
             <span className="font-semibold text-terracotta-600">{match[1]}.</span>
-            <span>{formatInlineText(match[2])}</span>
+            <span>{formatInlineText(match[2] ?? '')}</span>
           </div>
         );
       }
-    } else if (line.match(/^[•●▪︎◦∙]\s/) || line.match(/^[-*]\s/)) {
-      const match = line.match(/^[•●▪︎◦∙\-*]\s(.+)$/);
+    } else if (line.match(/^[\uFE0E•●▪◦∙]\s/) || line.match(/^[-*]\s/)) {
+      const match = line.match(/^[\uFE0E•●▪◦∙\-*]\s(.+)$/);
       if (match) {
         elements.push(
           <div key={`ul-${keyCounter++}`} className="flex gap-2 my-1">
             <span className="text-terracotta-600">•</span>
-            <span>{formatInlineText(match[1])}</span>
+            <span>{formatInlineText(match[1] ?? '')}</span>
           </div>
         );
       }
@@ -76,7 +76,6 @@ function formatMessage(text: string): JSX.Element[] {
 
 function formatInlineText(text: string): (string | JSX.Element)[] {
   const elements: (string | JSX.Element)[] = [];
-  let current = text;
   let keyCounter = 0;
 
   const patterns = [
@@ -91,13 +90,11 @@ function formatInlineText(text: string): (string | JSX.Element)[] {
     )},
   ];
 
-  const parts: Array<{ text: string; type: 'text' | 'bold' | 'italic' | 'code' | 'link'; data?: any }> = [];
   let lastIndex = 0;
 
   const allMatches: Array<{ index: number; length: number; type: string; data: any }> = [];
 
   patterns.forEach((pattern, patternIndex) => {
-    const regex = new RegExp(pattern.regex);
     let match;
     const testText = text;
     const globalRegex = new RegExp(pattern.regex.source, 'g');
@@ -106,7 +103,7 @@ function formatInlineText(text: string): (string | JSX.Element)[] {
       allMatches.push({
         index: match.index,
         length: match[0].length,
-        type: ['bold', 'italic', 'code', 'link'][patternIndex],
+        type: ['bold', 'italic', 'code', 'link'][patternIndex] ?? 'bold',
         data: match,
       });
     }

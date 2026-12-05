@@ -34,7 +34,7 @@ export function Card({
   );
 }
 
-export interface CardHeaderProps extends HTMLAttributes<HTMLDivElement> {
+export interface CardHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   title?: ReactNode;
   subtitle?: ReactNode;
   action?: ReactNode;
@@ -60,7 +60,7 @@ export function CardHeader({
   );
 }
 
-export interface CardBodyProps extends HTMLAttributes<HTMLDivElement> {}
+export type CardBodyProps = HTMLAttributes<HTMLDivElement>;
 
 export function CardBody({ children, className = '', ...props }: CardBodyProps) {
   return (
@@ -72,9 +72,9 @@ export function CardBody({ children, className = '', ...props }: CardBodyProps) 
 
 // Alias pour compatibilité avec shadcn/ui
 export const CardContent = CardBody;
-export interface CardContentProps extends CardBodyProps {}
+export type CardContentProps = CardBodyProps;
 
-export interface CardTitleProps extends HTMLAttributes<HTMLHeadingElement> {}
+export type CardTitleProps = HTMLAttributes<HTMLHeadingElement>;
 
 export function CardTitle({ children, className = '', ...props }: CardTitleProps) {
   return (
@@ -84,7 +84,7 @@ export function CardTitle({ children, className = '', ...props }: CardTitleProps
   );
 }
 
-export interface CardDescriptionProps extends HTMLAttributes<HTMLParagraphElement> {}
+export type CardDescriptionProps = HTMLAttributes<HTMLParagraphElement>;
 
 export function CardDescription({ children, className = '', ...props }: CardDescriptionProps) {
   return (

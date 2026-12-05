@@ -1,8 +1,11 @@
 import { supabase } from '@/services/supabase/client';
 import type { Database } from '../../lib/database.types';
 
-type Property = Database['public']['Tables']['properties']['Row'];
-type Profile = Database['public']['Tables']['profiles']['Row'];
+// rating / views_count : colonnes lues à l'exécution mais absentes des types générés
+type Property = Database['public']['Tables']['properties']['Row'] & {
+  rating?: number | null;
+  views_count?: number | null;
+};
 
 interface RecommendationParams {
   userId: string;
@@ -118,7 +121,7 @@ export class RecommendationEngine {
       reasons.push(`Excellente notation (${property.rating}/5)`);
     }
 
-    if (property.status === 'available') {
+    if ((property.status as string) === 'available') {
       score += 5;
       reasons.push('Disponible immédiatement');
     }

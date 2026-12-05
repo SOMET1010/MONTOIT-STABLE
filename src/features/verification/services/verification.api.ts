@@ -8,11 +8,20 @@
 import { supabase } from '@/services/supabase/client';
 import type { Database } from '@/shared/lib/database.types';
 
-type UserVerification = Database['public']['Tables']['user_verifications']['Row'];
-type UserVerificationInsert = Database['public']['Tables']['user_verifications']['Insert'];
-type UserVerificationUpdate = Database['public']['Tables']['user_verifications']['Update'];
-
 type VerificationStatus = 'en_attente' | 'verifie' | 'rejete';
+type UserVerificationInsert = Database['public']['Tables']['user_verifications']['Insert'];
+// Colonnes utilisées par ces flux mais absentes des types générés (database.types à régénérer)
+type UserVerificationUpdate = Database['public']['Tables']['user_verifications']['Update'] & {
+  oneci_status?: VerificationStatus;
+  oneci_document_url?: string;
+  oneci_number?: string;
+  cnam_status?: VerificationStatus;
+  cnam_document_url?: string;
+  face_verification_status?: VerificationStatus;
+  selfie_image_url?: string;
+  rejection_reason?: string;
+};
+
 
 /**
  * API de gestion des vérifications d'identité

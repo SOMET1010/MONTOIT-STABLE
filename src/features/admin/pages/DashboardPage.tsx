@@ -30,7 +30,7 @@ interface RecentActivity {
 }
 
 export default function AdminDashboard() {
-  const { user, profile } = useAuth();
+  const { user } = useAuth();
   const [stats, setStats] = useState<PlatformStats | null>(null);
   const [activities, setActivities] = useState<RecentActivity[]>([]);
   const [loading, setLoading] = useState(true);

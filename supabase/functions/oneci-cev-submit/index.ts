@@ -71,7 +71,7 @@ Deno.serve(async (req: Request) => {
       const mockReferenceNumber = `ONECI-${Date.now()}-${Math.random().toString(36).substring(2, 9).toUpperCase()}`;
       const mockRequestId = `REQ-${Date.now()}`;
 
-      const { data: updatedRequest, error: updateError } = await supabase
+      const { error: updateError } = await supabase
         .from('cev_requests')
         .update({
           status: 'submitted',
@@ -150,7 +150,7 @@ Deno.serve(async (req: Request) => {
 
     const oneciResult = await oneciResponse.json();
 
-    const { data: updatedRequest, error: updateError } = await supabase
+    const { error: updateError } = await supabase
       .from('cev_requests')
       .update({
         status: 'submitted',

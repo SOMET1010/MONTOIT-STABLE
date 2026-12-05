@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/app/providers/AuthProvider';
 import { supabase } from '@/services/supabase/client';
-import { MessageCircle, Send, Paperclip, Search, Archive, X } from 'lucide-react';
+import { MessageCircle, Send, Paperclip, Search, Archive } from 'lucide-react';
 import Header from '@/app/layout/Header';
 import Footer from '@/app/layout/Footer';
 
@@ -23,7 +23,7 @@ interface Conversation {
   last_message?: {
     content: string;
     sender_id: string;
-  };
+  } | null;
   unread_count: number;
 }
 

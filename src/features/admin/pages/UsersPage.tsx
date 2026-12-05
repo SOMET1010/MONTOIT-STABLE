@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '@/app/providers/AuthProvider';
 import { supabase } from '@/services/supabase/client';
 import {
-  Users, Search, Filter, CheckCircle, XCircle, Shield,
-  Mail, Phone, Calendar, Edit, Ban
+  Users, Search, CheckCircle, XCircle, 
+  Phone, Edit, Ban
 } from 'lucide-react';
 import Header from '@/app/layout/Header';
 import Footer from '@/app/layout/Footer';
