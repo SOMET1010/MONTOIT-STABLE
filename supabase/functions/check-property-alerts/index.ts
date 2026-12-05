@@ -6,7 +6,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-interface PropertyAlert {
+interface _PropertyAlert {
   id: string;
   user_id: string;
   alert_type: string;
@@ -17,7 +17,7 @@ interface PropertyAlert {
   trigger_count: number;
 }
 
-interface Property {
+interface _Property {
   id: string;
   title: string;
   city: string;

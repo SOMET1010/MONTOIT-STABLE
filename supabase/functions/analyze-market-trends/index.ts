@@ -135,7 +135,7 @@ serve(async (req) => {
       }
 
       // Estimer le délai moyen de location (basé sur les propriétés louées récemment)
-      const { data: rentedProps, error: rentedError } = await supabaseClient
+      const { data: rentedProps, error: _rentedError } = await supabaseClient
         .from('properties')
         .select('created_at, updated_at')
         .eq('city', city)

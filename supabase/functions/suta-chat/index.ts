@@ -178,7 +178,7 @@ Rappelle-toi : tu es SUTA, pas Sarah. Ton nom vient de Smart User Technology Ass
                       conversationId: currentConversationId 
                     })}\n\n`));
                   }
-                } catch (e) {
+                } catch (_e) {
                   // Ignore parse errors
                 }
               }

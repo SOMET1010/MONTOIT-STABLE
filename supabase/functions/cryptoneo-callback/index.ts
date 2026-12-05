@@ -54,7 +54,7 @@ serve(async (req) => {
 
       // 3. Upload to Supabase Storage
       const fileName = `${lease.id}_signed_${Date.now()}.pdf`;
-      const { data: uploadData, error: uploadError } = await supabaseAdmin.storage
+      const { error: uploadError } = await supabaseAdmin.storage
         .from('leases')
         .upload(fileName, signedPdfBuffer, {
           contentType: 'application/pdf',

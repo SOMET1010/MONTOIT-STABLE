@@ -69,7 +69,7 @@ Deno.serve(async (req: Request) => {
       throw new Error('Failed to save reset token: ' + insertError.message);
     }
 
-    const resetLink = `${Deno.env.get('SUPABASE_URL')?.replace('//', '//').split('/')[2].split('.')[0]}.supabase.co/reset-password?token=${token}`;
+    const _resetLink = `${Deno.env.get('SUPABASE_URL')?.replace('//', '//').split('/')[2].split('.')[0]}.supabase.co/reset-password?token=${token}`;
     const frontendUrl = req.headers.get('origin') || Deno.env.get('FRONTEND_URL') || 'https://montoit.ansut.ci';
     const actualResetLink = `${frontendUrl}/reinitialiser-mot-de-passe?token=${token}`;
 
