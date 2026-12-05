@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Home, Coins, MessageSquare, Clock, Calendar, Heart, Search, AlertCircle, CheckCircle, FileText, Wrench } from 'lucide-react';
+import { Home, Coins, MessageSquare, Clock, Heart, Search, CheckCircle, FileText, Wrench } from 'lucide-react';
 import { supabase } from '@/services/supabase/client';
 import { useAuth } from '@/app/providers/AuthProvider';
 import type { Database } from '@/shared/lib/database.types';
 
-type Lease = Database['public']['Tables']['leases']['Row'];
+type Lease = Database['public']['Tables']['leases']['Row'] & {
+  lease_duration?: number | null;
+};
 type Property = Database['public']['Tables']['properties']['Row'];
 type Payment = Database['public']['Tables']['payments']['Row'];
 

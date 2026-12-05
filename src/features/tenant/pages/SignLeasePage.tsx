@@ -40,8 +40,13 @@ interface UserProfile {
   identity_verified: boolean;
 }
 
+type SignerProfile = NonNullable<ReturnType<typeof useAuth>['profile']> & {
+  identity_verified?: boolean | null;
+};
+
 export default function SignLease() {
-  const { user, profile } = useAuth();
+  const { user, profile: authProfile } = useAuth();
+  const profile = authProfile as SignerProfile | null;
   const [lease, setLease] = useState<Lease | null>(null);
   const [property, setProperty] = useState<Property | null>(null);
   const [landlordProfile, setLandlordProfile] = useState<UserProfile | null>(null);
@@ -50,7 +55,7 @@ export default function SignLease() {
   const [signing, setSigning] = useState(false);
   const [showOTPModal, setShowOTPModal] = useState(false);
   const [otpCode, setOtpCode] = useState('');
-  const [otpSent, setOtpSent] = useState(false);
+  const [, setOtpSent] = useState(false);
   const [sendingOTP, setSendingOTP] = useState(false);
   const [verifyingOTP, setVerifyingOTP] = useState(false);
   const [error, setError] = useState('');
@@ -121,11 +126,11 @@ export default function SignLease() {
     setError('');
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-sms`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/send-sms`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({
           phoneNumber: profile.phone,
@@ -158,11 +163,11 @@ export default function SignLease() {
     setError('');
 
     try {
-      const verifyResponse = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/cryptoneo-signature`, {
+      const verifyResponse = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/cryptoneo-signature`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({
           action: 'verify_otp',
@@ -178,11 +183,11 @@ export default function SignLease() {
 
       setSigning(true);
 
-      const signResponse = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/cryptoneo-signature`, {
+      const signResponse = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/cryptoneo-signature`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({
           action: 'sign_document',
@@ -196,7 +201,7 @@ export default function SignLease() {
         throw new Error('Erreur lors de la signature du document');
       }
 
-      const signResult = await signResponse.json();
+      await signResponse.json();
 
       setSuccess('✅ Bail signé avec succès!');
       setShowOTPModal(false);
@@ -224,11 +229,11 @@ export default function SignLease() {
 
   const sendNotificationToLandlord = async () => {
     try {
-      await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-email`, {
+      await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/send-email`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({
           to: landlordProfile?.email,
@@ -250,11 +255,11 @@ export default function SignLease() {
   const sendFinalConfirmationEmails = async () => {
     try {
       await Promise.all([
-        fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-email`, {
+        fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/send-email`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+            'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
           },
           body: JSON.stringify({
             to: landlordProfile?.email,
@@ -266,11 +271,11 @@ export default function SignLease() {
             }
           })
         }),
-        fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-email`, {
+        fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/send-email`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+            'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
           },
           body: JSON.stringify({
             to: tenantProfile?.email,
@@ -339,7 +344,6 @@ export default function SignLease() {
   }
 
   const isLandlord = lease.landlord_id === user.id;
-  const isTenant = lease.tenant_id === user.id;
   const hasUserSigned = isLandlord ? lease.landlord_signed_at : lease.tenant_signed_at;
   const otherPartySigned = isLandlord ? lease.tenant_signed_at : lease.landlord_signed_at;
 

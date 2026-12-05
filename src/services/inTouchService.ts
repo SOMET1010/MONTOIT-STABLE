@@ -7,9 +7,8 @@ import type {
   InTouchStatus,
   MobileMoneyProvider,
   PaymentStatus,
-  INTOUCH_STATUS_MAPPING,
-  INTOUCH_SERVICE_IDS,
 } from '@/shared/types/payment.types';
+import { INTOUCH_STATUS_MAPPING, INTOUCH_SERVICE_IDS } from '@/shared/types/payment.types';
 
 interface InTouchConfig {
   baseUrl: string;
@@ -27,12 +26,12 @@ export class InTouchService {
 
   constructor() {
     this.config = {
-      baseUrl: import.meta.env.VITE_INTOUCH_BASE_URL || 'https://apidist.gutouch.net',
-      username: import.meta.env.VITE_INTOUCH_USERNAME || '',
-      password: import.meta.env.VITE_INTOUCH_PASSWORD || '',
-      partnerId: import.meta.env.VITE_INTOUCH_PARTNER_ID || '',
-      loginApi: import.meta.env.VITE_INTOUCH_LOGIN_API || '',
-      passwordApi: import.meta.env.VITE_INTOUCH_PASSWORD_API || '',
+      baseUrl: import.meta.env['VITE_INTOUCH_BASE_URL'] || 'https://apidist.gutouch.net',
+      username: import.meta.env['VITE_INTOUCH_USERNAME'] || '',
+      password: import.meta.env['VITE_INTOUCH_PASSWORD'] || '',
+      partnerId: import.meta.env['VITE_INTOUCH_PARTNER_ID'] || '',
+      loginApi: import.meta.env['VITE_INTOUCH_LOGIN_API'] || '',
+      passwordApi: import.meta.env['VITE_INTOUCH_PASSWORD_API'] || '',
     };
 
     this.serviceIds = INTOUCH_SERVICE_IDS;
@@ -203,19 +202,18 @@ export class InTouchService {
     const data = webhookData as Record<string, unknown>;
 
     return (
-      typeof data.transaction_id === 'string' &&
-      typeof data.partner_transaction_id === 'string' &&
-      typeof data.status === 'string' &&
-      typeof data.amount === 'number' &&
-      typeof data.phone_number === 'string'
+      typeof data['transaction_id'] === 'string' &&
+      typeof data['partner_transaction_id'] === 'string' &&
+      typeof data['status'] === 'string' &&
+      typeof data['amount'] === 'number' &&
+      typeof data['phone_number'] === 'string'
     );
   }
 
   async sendSMS(
     phoneNumber: string,
     message: string,
-    userId?: string,
-    type: string = 'general'
+    _type: string = 'general'
   ): Promise<{ success: boolean; smsId?: string; error?: string }> {
     try {
       const response = await fetch(`${this.config.baseUrl}/sms`, {

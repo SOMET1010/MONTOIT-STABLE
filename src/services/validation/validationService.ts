@@ -107,28 +107,28 @@ export class ValidationService {
     const errors: Record<string, string> = {};
 
     const requiredError = this.validateRequired(data.title, 'Titre');
-    if (requiredError) errors.title = requiredError;
+    if (requiredError) errors["title"] = requiredError;
 
     const addressError = this.validateRequired(data.address, 'Adresse');
-    if (addressError) errors.address = addressError;
+    if (addressError) errors["address"] = addressError;
 
     const cityError = this.validateRequired(data.city, 'Ville');
-    if (cityError) errors.city = cityError;
+    if (cityError) errors["city"] = cityError;
 
     const typeError = this.validateRequired(data.property_type, 'Type de propriété');
-    if (typeError) errors.property_type = typeError;
+    if (typeError) errors["property_type"] = typeError;
 
     const rentError = this.validatePositiveNumber(data.monthly_rent, 'Loyer mensuel');
-    if (rentError) errors.monthly_rent = rentError;
+    if (rentError) errors["monthly_rent"] = rentError;
 
     const surfaceError = this.validatePositiveNumber(data.surface_area, 'Surface');
-    if (surfaceError) errors.surface_area = surfaceError;
+    if (surfaceError) errors["surface_area"] = surfaceError;
 
     const bedroomsError = this.validateNumber(data.bedrooms, 'Chambres');
-    if (bedroomsError) errors.bedrooms = bedroomsError;
+    if (bedroomsError) errors["bedrooms"] = bedroomsError;
 
     const bathroomsError = this.validateNumber(data.bathrooms, 'Salles de bain');
-    if (bathroomsError) errors.bathrooms = bathroomsError;
+    if (bathroomsError) errors["bathrooms"] = bathroomsError;
 
     return {
       valid: Object.keys(errors).length === 0,
@@ -140,30 +140,30 @@ export class ValidationService {
     const errors: Record<string, string> = {};
 
     const propertyError = this.validateRequired(data.property_id, 'Propriété');
-    if (propertyError) errors.property_id = propertyError;
+    if (propertyError) errors["property_id"] = propertyError;
 
     const tenantError = this.validateRequired(data.tenant_id, 'Locataire');
-    if (tenantError) errors.tenant_id = tenantError;
+    if (tenantError) errors["tenant_id"] = tenantError;
 
     const rentError = this.validatePositiveNumber(data.monthly_rent, 'Loyer mensuel');
-    if (rentError) errors.monthly_rent = rentError;
+    if (rentError) errors["monthly_rent"] = rentError;
 
     const depositError = this.validatePositiveNumber(data.deposit_amount, 'Dépôt de garantie');
-    if (depositError) errors.deposit_amount = depositError;
+    if (depositError) errors["deposit_amount"] = depositError;
 
     const startDateError = this.validateFutureDate(data.start_date, 'Date de début');
-    if (startDateError) errors.start_date = startDateError;
+    if (startDateError) errors["start_date"] = startDateError;
 
     const endDateError = this.validateFutureDate(data.end_date, 'Date de fin');
-    if (endDateError) errors.end_date = endDateError;
+    if (endDateError) errors["end_date"] = endDateError;
 
     if (!startDateError && !endDateError) {
       const rangeError = this.validateDateRange(data.start_date, data.end_date);
-      if (rangeError) errors.end_date = rangeError;
+      if (rangeError) errors["end_date"] = rangeError;
     }
 
     const paymentDayError = this.validateRange(data.payment_day, 1, 31, 'Jour de paiement');
-    if (paymentDayError) errors.payment_day = paymentDayError;
+    if (paymentDayError) errors["payment_day"] = paymentDayError;
 
     return {
       valid: Object.keys(errors).length === 0,
@@ -175,17 +175,17 @@ export class ValidationService {
     const errors: Record<string, string> = {};
 
     const amountError = this.validatePositiveNumber(data.amount, 'Montant');
-    if (amountError) errors.amount = amountError;
+    if (amountError) errors["amount"] = amountError;
 
     const phoneError = this.validateRequired(data.phone, 'Numéro de téléphone');
     if (phoneError) {
-      errors.phone = phoneError;
+      errors["phone"] = phoneError;
     } else if (!this.validateCIPhoneNumber(data.phone)) {
-      errors.phone = 'Numéro de téléphone invalide';
+      errors["phone"] = 'Numéro de téléphone invalide';
     }
 
     const methodError = this.validateRequired(data.payment_method, 'Méthode de paiement');
-    if (methodError) errors.payment_method = methodError;
+    if (methodError) errors["payment_method"] = methodError;
 
     return {
       valid: Object.keys(errors).length === 0,

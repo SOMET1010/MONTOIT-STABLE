@@ -7,10 +7,17 @@
 import { supabase } from '@/services/supabase/client';
 import type { Database } from '@/shared/lib/database.types';
 
-type Message = Database['public']['Tables']['messages']['Row'];
-type MessageInsert = Database['public']['Tables']['messages']['Insert'];
-type Conversation = Database['public']['Tables']['conversations']['Row'];
-type ConversationInsert = Database['public']['Tables']['conversations']['Insert'];
+// Le code utilise participant1_id/participant2_id et conversation_id, absents du type généré
+// (schéma conversations/messages non harmonisé entre migrations et types) : types locaux.
+export type MessageInsert = Partial<Database['public']['Tables']['messages']['Insert']> & {
+  sender_id: string;
+  content: string;
+  conversation_id?: string;
+};
+export type ConversationInsert = Partial<Database['public']['Tables']['conversations']['Insert']> & {
+  participant1_id?: string;
+  participant2_id?: string;
+};
 
 /**
  * API de gestion de la messagerie

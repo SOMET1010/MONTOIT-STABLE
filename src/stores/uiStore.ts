@@ -64,7 +64,7 @@ export const useUIStore = create<UIState>()(
         set((state) => ({
           modals: {
             ...state.modals,
-            [id]: { ...state.modals[id], isOpen: false },
+            [id]: { ...state.modals[id], id, isOpen: false },
           },
         })),
       isModalOpen: (id: string) => {

@@ -7,11 +7,16 @@ import { ScoringService } from '@/services/scoringService';
 import type { Database } from '@/shared/lib/database.types';
 
 type Property = Database['public']['Tables']['properties']['Row'];
+type ApplicantProfile = Database['public']['Tables']['profiles']['Row'] & {
+  oneci_verified?: boolean | null;
+  cnam_verified?: boolean | null;
+};
 
 export default function ApplicationForm() {
   const { propertyId } = useParams<{ propertyId: string }>();
   const navigate = useNavigate();
-  const { user, profile } = useAuth();
+  const { user, profile: authProfile } = useAuth();
+  const profile = authProfile as ApplicantProfile | null;
   const [property, setProperty] = useState<Property | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Shield,
   FileText,
@@ -31,6 +31,7 @@ export default function CEVRequestDetail() {
   }, [requestId]);
 
   const loadRequest = async () => {
+    if (!requestId) return;
     try {
       setLoading(true);
       const data = await cevService.getCEVRequestById(requestId);
@@ -49,7 +50,7 @@ export default function CEVRequestDetail() {
   };
 
   const handleDownloadCertificate = async () => {
-    if (!request?.cev_document_url) return;
+    if (!request?.cev_document_url || !requestId) return;
 
     try {
       setDownloading(true);

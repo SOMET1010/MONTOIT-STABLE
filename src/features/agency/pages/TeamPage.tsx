@@ -3,8 +3,7 @@ import { useAuth } from '@/app/providers/AuthProvider';
 import { supabase } from '@/services/supabase/client';
 import {
   Users, UserPlus, Mail, Phone, Shield, Trash2, CheckCircle,
-  Clock, XCircle, Edit, Award, TrendingUp
-} from 'lucide-react';
+  Clock, XCircle} from 'lucide-react';
 
 interface TeamMember {
   id: string;
@@ -160,7 +159,7 @@ export default function AgencyTeam() {
       suspended: { icon: XCircle, color: 'bg-red-100 text-red-800', label: 'Suspendu' }
     };
 
-    const config = configs[status] || configs.active;
+    const config = configs[status] || configs['active'];
     const Icon = config.icon;
 
     return (

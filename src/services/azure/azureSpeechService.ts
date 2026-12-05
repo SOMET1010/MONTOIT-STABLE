@@ -27,17 +27,15 @@ class AzureSpeechService {
   ): Promise<ServiceResponse<SpeechRecognitionResult>> {
     const {
       language = 'fr-FR',
-      enablePunctuation = true,
-      enableDiarization = false,
     } = options;
 
     return serviceProviderFactory.callWithFallback(
       'speech_recognition',
       'speech_to_text',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const region = provider.keys.region || 'eastus';
-        const endpoint = provider.keys.endpoint || `https://${region}.stt.speech.microsoft.com`;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const region = provider.keys['region'] || 'eastus';
+        const endpoint = provider.keys['endpoint'] || `https://${region}.stt.speech.microsoft.com`;
 
         const audioBuffer = audioData instanceof Blob
           ? await audioData.arrayBuffer()
@@ -103,9 +101,9 @@ class AzureSpeechService {
       'speech_synthesis',
       'text_to_speech',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const region = provider.keys.region || 'eastus';
-        const endpoint = provider.keys.endpoint || `https://${region}.tts.speech.microsoft.com`;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const region = provider.keys['region'] || 'eastus';
+        const endpoint = provider.keys['endpoint'] || `https://${region}.tts.speech.microsoft.com`;
 
         const ssml = `
           <speak version='1.0' xml:lang='${language}'>
@@ -164,9 +162,9 @@ class AzureSpeechService {
       'speech_synthesis',
       'get_voices',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const region = provider.keys.region || 'eastus';
-        const endpoint = provider.keys.endpoint || `https://${region}.tts.speech.microsoft.com`;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const region = provider.keys['region'] || 'eastus';
+        const endpoint = provider.keys['endpoint'] || `https://${region}.tts.speech.microsoft.com`;
 
         const response = await fetch(
           `${endpoint}/cognitiveservices/voices/list`,

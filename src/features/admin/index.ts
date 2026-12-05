@@ -8,7 +8,6 @@
 export { default as ApiKeysPage } from './pages/ApiKeysPage';
 export { default as CEVManagementPage } from './pages/CEVManagementPage';
 export { default as DashboardPage } from './pages/DashboardPage';
-export { default as FeatureFlagsPage } from './pages/FeatureFlagsPage';
 export { default as QuickDemoPage } from './pages/QuickDemoPage';
 export { default as ServiceConfigurationPage } from './pages/ServiceConfigurationPage';
 export { default as ServiceMonitoringPage } from './pages/ServiceMonitoringPage';

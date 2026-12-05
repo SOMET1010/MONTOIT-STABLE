@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazy, type ReactNode } from 'react';
 import { RouteObject } from 'react-router-dom';
 import Layout from '@/app/layout/Layout';
 import ErrorBoundary from '@/shared/ui/ErrorBoundary';
@@ -43,7 +43,6 @@ const VerificationRequest = lazy(() => import('@/features/verification/pages/Req
 const IdentityVerification = lazy(() => import('@/features/auth/pages/IdentityVerificationPage'));
 const VerificationSettings = lazy(() => import('@/features/verification/pages/SettingsPage'));
 const MyCertificates = lazy(() => import('@/features/verification/pages/MyCertificatesPage'));
-const RequestTrustValidation = lazy(() => import('@/features/trust-agent/pages/RequestValidationPage'));
 
 const RequestCEV = lazy(() => import('@/features/verification/pages/RequestCEVPage'));
 const CEVRequestDetail = lazy(() => import('@/features/verification/pages/CEVRequestDetailPage'));
@@ -92,11 +91,21 @@ const AboutPage = lazy(() => import('@/features/auth/pages/AboutPage'));
 const TermsOfServicePage = lazy(() => import('@/features/auth/pages/TermsOfServicePage'));
 const PrivacyPolicyPage = lazy(() => import('@/features/auth/pages/PrivacyPolicyPage'));
 
+interface RoleProtectedRouteProps {
+  children: ReactNode;
+  // Rôles prévus pour la route : pas encore appliqués par ProtectedRoute (comportement inchangé).
+  allowedRoles: string[];
+}
+
+function RoleProtectedRoute({ children }: RoleProtectedRouteProps) {
+  return <ProtectedRoute>{children}</ProtectedRoute>;
+}
+
 export const routes: RouteObject[] = [
   {
     path: '/',
     element: <Layout />,
-    errorElement: <ErrorBoundary />,
+    errorElement: <ErrorBoundary>{null}</ErrorBoundary>,
     children: [
       { index: true, element: <Home /> },
       { path: 'connexion', element: <Auth /> },
@@ -213,9 +222,9 @@ export const routes: RouteObject[] = [
       {
         path: 'creer-contrat/:propertyId',
         element: (
-          <ProtectedRoute allowedRoles={['proprietaire', 'agence']}>
+          <RoleProtectedRoute allowedRoles={['proprietaire', 'agence']}>
             <CreateContract />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
@@ -341,89 +350,89 @@ export const routes: RouteObject[] = [
       {
         path: 'dashboard/locataire',
         element: (
-          <ProtectedRoute allowedRoles={['locataire']}>
+          <RoleProtectedRoute allowedRoles={['locataire']}>
             <TenantDashboard />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'dashboard/locataire/calendrier',
         element: (
-          <ProtectedRoute allowedRoles={['locataire']}>
+          <RoleProtectedRoute allowedRoles={['locataire']}>
             <TenantCalendar />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'score-locataire',
         element: (
-          <ProtectedRoute allowedRoles={['locataire']}>
+          <RoleProtectedRoute allowedRoles={['locataire']}>
             <TenantScore />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'maintenance/locataire',
         element: (
-          <ProtectedRoute allowedRoles={['locataire']}>
+          <RoleProtectedRoute allowedRoles={['locataire']}>
             <TenantMaintenance />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'dashboard/proprietaire',
         element: (
-          <ProtectedRoute allowedRoles={['proprietaire']}>
+          <RoleProtectedRoute allowedRoles={['proprietaire']}>
             <OwnerDashboard />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'dashboard/ajouter-propriete',
         element: (
-          <ProtectedRoute allowedRoles={['proprietaire', 'agence']}>
+          <RoleProtectedRoute allowedRoles={['proprietaire', 'agence']}>
             <AddProperty />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'add-property',
         element: (
-          <ProtectedRoute allowedRoles={['proprietaire', 'agence']}>
+          <RoleProtectedRoute allowedRoles={['proprietaire', 'agence']}>
             <AddProperty />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'dashboard/propriete/:id/stats',
         element: (
-          <ProtectedRoute allowedRoles={['proprietaire', 'agence']}>
+          <RoleProtectedRoute allowedRoles={['proprietaire', 'agence']}>
             <PropertyStats />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'maintenance/proprietaire',
         element: (
-          <ProtectedRoute allowedRoles={['proprietaire']}>
+          <RoleProtectedRoute allowedRoles={['proprietaire']}>
             <OwnerMaintenance />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'dashboard/candidature/:id',
         element: (
-          <ProtectedRoute allowedRoles={['proprietaire', 'agence']}>
+          <RoleProtectedRoute allowedRoles={['proprietaire', 'agence']}>
             <ApplicationDetail />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'agence/tableau-de-bord',
         element: (
-          <ProtectedRoute allowedRoles={['agence']}>
+          <RoleProtectedRoute allowedRoles={['agence']}>
             <AgencyDashboard />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
@@ -437,25 +446,25 @@ export const routes: RouteObject[] = [
       {
         path: 'agence/equipe',
         element: (
-          <ProtectedRoute allowedRoles={['agence']}>
+          <RoleProtectedRoute allowedRoles={['agence']}>
             <AgencyTeam />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'agence/proprietes',
         element: (
-          <ProtectedRoute allowedRoles={['agence']}>
+          <RoleProtectedRoute allowedRoles={['agence']}>
             <AgencyProperties />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'agence/commissions',
         element: (
-          <ProtectedRoute allowedRoles={['agence']}>
+          <RoleProtectedRoute allowedRoles={['agence']}>
             <AgencyCommissions />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
@@ -469,129 +478,129 @@ export const routes: RouteObject[] = [
       {
         path: 'admin/tableau-de-bord',
         element: (
-          <ProtectedRoute allowedRoles={['admin']}>
+          <RoleProtectedRoute allowedRoles={['admin']}>
             <AdminDashboard />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'admin/utilisateurs',
         element: (
-          <ProtectedRoute allowedRoles={['admin']}>
+          <RoleProtectedRoute allowedRoles={['admin']}>
             <AdminUsers />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'admin/gestion-roles',
         element: (
-          <ProtectedRoute allowedRoles={['admin']}>
+          <RoleProtectedRoute allowedRoles={['admin']}>
             <AdminUserRoles />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'admin/api-keys',
         element: (
-          <ProtectedRoute allowedRoles={['admin']}>
+          <RoleProtectedRoute allowedRoles={['admin']}>
             <AdminApiKeys />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'admin/service-providers',
         element: (
-          <ProtectedRoute allowedRoles={['admin']}>
+          <RoleProtectedRoute allowedRoles={['admin']}>
             <AdminServiceProviders />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'admin/service-monitoring',
         element: (
-          <ProtectedRoute allowedRoles={['admin']}>
+          <RoleProtectedRoute allowedRoles={['admin']}>
             <AdminServiceMonitoring />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'admin/service-configuration',
         element: (
-          <ProtectedRoute allowedRoles={['admin']}>
+          <RoleProtectedRoute allowedRoles={['admin']}>
             <AdminServiceConfiguration />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'admin/test-data-generator',
         element: (
-          <ProtectedRoute allowedRoles={['admin']}>
+          <RoleProtectedRoute allowedRoles={['admin']}>
             <AdminTestDataGenerator />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'admin/demo-rapide',
         element: (
-          <ProtectedRoute allowedRoles={['admin']}>
+          <RoleProtectedRoute allowedRoles={['admin']}>
             <AdminQuickDemo />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'admin/cev-management',
         element: (
-          <ProtectedRoute allowedRoles={['admin']}>
+          <RoleProtectedRoute allowedRoles={['admin']}>
             <AdminCEVManagement />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'admin/cev/:id',
         element: (
-          <ProtectedRoute allowedRoles={['admin']}>
+          <RoleProtectedRoute allowedRoles={['admin']}>
             <AdminCEVManagement />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'admin/trust-agents',
         element: (
-          <ProtectedRoute allowedRoles={['admin']}>
+          <RoleProtectedRoute allowedRoles={['admin']}>
             <AdminTrustAgents />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'trust-agent/dashboard',
         element: (
-          <ProtectedRoute allowedRoles={['trust_agent']}>
+          <RoleProtectedRoute allowedRoles={['trust_agent']}>
             <TrustAgentDashboard />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'trust-agent/moderation',
         element: (
-          <ProtectedRoute allowedRoles={['trust_agent']}>
+          <RoleProtectedRoute allowedRoles={['trust_agent']}>
             <TrustAgentModeration />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'trust-agent/mediation',
         element: (
-          <ProtectedRoute allowedRoles={['trust_agent']}>
+          <RoleProtectedRoute allowedRoles={['trust_agent']}>
             <TrustAgentMediation />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {
         path: 'trust-agent/analytics',
         element: (
-          <ProtectedRoute allowedRoles={['trust_agent']}>
+          <RoleProtectedRoute allowedRoles={['trust_agent']}>
             <TrustAgentAnalytics />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         ),
       },
       {

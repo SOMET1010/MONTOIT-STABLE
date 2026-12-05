@@ -1,10 +1,14 @@
 import { supabase } from '@/services/supabase/client';
 import type { Database } from '@/shared/lib/database.types';
 
-type TrustValidationRequest = Database['public']['Tables']['trust_validation_requests']['Row'];
-type TrustAgent = Database['public']['Tables']['trust_agents']['Row'];
-type Dispute = Database['public']['Tables']['disputes']['Row'];
-type DisputeMessage = Database['public']['Tables']['dispute_messages']['Row'];
+// trust_validation_requests / dispute_messages : tables absentes des types générés (database.types.ts)
+type TrustValidationRequest = Record<string, any>;
+// opened_by / against_user : colonnes lues par ce service mais absentes des types générés
+type Dispute = Database['public']['Tables']['disputes']['Row'] & {
+  opened_by?: string;
+  against_user?: string;
+};
+type DisputeMessage = Record<string, any>;
 
 export interface ValidationRequestInput {
   userId: string;

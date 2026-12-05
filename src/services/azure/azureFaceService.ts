@@ -39,8 +39,8 @@ class AzureFaceService {
       'face_recognition',
       'detect_faces',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'];
 
         const attributesParam = returnAttributes
           ? '&returnFaceAttributes=age,gender,emotion,glasses,facialHair'
@@ -92,8 +92,8 @@ class AzureFaceService {
       'face_recognition',
       'detect_faces',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'];
 
         const attributesParam = returnAttributes
           ? '&returnFaceAttributes=age,gender,emotion,glasses,facialHair'
@@ -147,8 +147,8 @@ class AzureFaceService {
       'face_recognition',
       'verify_faces',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'];
 
         const response = await fetch(`${endpoint}/face/v1.0/verify`, {
           method: 'POST',
@@ -229,8 +229,8 @@ class AzureFaceService {
       };
     }
 
-    const selfieFaceId = selfieDetection.data[0].faceId;
-    const idPhotoFaceId = idPhotoDetection.data[0].faceId;
+    const selfieFaceId = selfieDetection.data[0]!.faceId;
+    const idPhotoFaceId = idPhotoDetection.data[0]!.faceId;
 
     return this.verifyFaces(selfieFaceId, idPhotoFaceId);
   }
@@ -269,8 +269,8 @@ class AzureFaceService {
       };
     }
 
-    const selfieFaceId = selfieDetection.data[0].faceId;
-    const idPhotoFaceId = idPhotoDetection.data[0].faceId;
+    const selfieFaceId = selfieDetection.data[0]!.faceId;
+    const idPhotoFaceId = idPhotoDetection.data[0]!.faceId;
 
     return this.verifyFaces(selfieFaceId, idPhotoFaceId);
   }
@@ -282,8 +282,8 @@ class AzureFaceService {
       'face_recognition',
       'detect_liveness',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'];
 
         const videoBuffer = await videoBlob.arrayBuffer();
 
@@ -343,7 +343,7 @@ class AzureFaceService {
       };
     }
 
-    const face = detection.data[0];
+    const face = detection.data[0]!;
     const attributes = face.attributes;
 
     if (!attributes) {

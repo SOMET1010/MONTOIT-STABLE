@@ -1,7 +1,6 @@
 import { SlidersHorizontal, X, MapPin, Home, Bed, Bath, DollarSign, Sofa, ParkingCircle, Wind } from 'lucide-react';
 import { useState } from 'react';
 import Button from '@/shared/ui/Button';
-import Input from '@/shared/ui/Input';
 import type { Database } from '@/shared/lib/database.types';
 
 type PropertyType = Database['public']['Tables']['properties']['Row']['property_type'];
@@ -37,8 +36,6 @@ export default function SearchFilters({
   setSearchCity,
   propertyType,
   setPropertyType,
-  propertyCategory,
-  setPropertyCategory,
   minPrice,
   setMinPrice,
   maxPrice,

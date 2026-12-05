@@ -1,7 +1,6 @@
 import { supabase } from '@/services/supabase/client';
 import type {
   Payment,
-  PaymentInsert,
   PaymentUpdate,
   PaymentRequest,
   PaymentResponse,

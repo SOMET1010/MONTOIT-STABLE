@@ -5,8 +5,15 @@ import { useAuth } from '@/app/providers/AuthProvider';
 import TrustVerifiedBadge from '@/shared/ui/TrustVerifiedBadge';
 import AnsutBadge from '@/features/verification/components/AnsutBadge';
 
+type TrustProfile = NonNullable<ReturnType<typeof useAuth>['profile']> & {
+  trust_verified?: boolean | null;
+  trust_score?: number | null;
+  ansut_verified?: boolean | null;
+};
+
 export default function RequestTrustValidation() {
-  const { profile } = useAuth();
+  const { profile: authProfile } = useAuth();
+  const profile = authProfile as TrustProfile | null;
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [validationRequest, setValidationRequest] = useState<any>(null);
@@ -78,9 +85,6 @@ export default function RequestTrustValidation() {
             <div className="flex justify-center mb-6">
               <TrustVerifiedBadge
                 verified={true}
-                score={profile.trust_score}
-                size="lg"
-                showScore={true}
               />
             </div>
 
@@ -192,7 +196,7 @@ export default function RequestTrustValidation() {
                         <p className="text-sm text-gray-600">
                           Vérification automatique (ONECI + CNAM + Smile ID)
                         </p>
-                        <AnsutBadge verified={profile?.ansut_verified || false} size="sm" />
+                        <AnsutBadge certified={profile?.ansut_verified || false} size="small" />
                       </div>
                     </div>
                     <div className="flex items-start gap-3">

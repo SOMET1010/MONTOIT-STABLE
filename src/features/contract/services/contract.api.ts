@@ -7,7 +7,6 @@
 import { supabase } from '@/services/supabase/client';
 import type { Database } from '@/shared/lib/database.types';
 
-type Lease = Database['public']['Tables']['leases']['Row'];
 type LeaseInsert = Database['public']['Tables']['leases']['Insert'];
 type LeaseUpdate = Database['public']['Tables']['leases']['Update'];
 
@@ -130,7 +129,8 @@ export const contractApi = {
    * Signe un contrat (locataire ou propriétaire)
    */
   sign: async (id: string, role: 'tenant' | 'landlord', signatureData: { otp_verified_at: string; signed_at: string; signed_pdf_url?: string }) => {
-    const updates: LeaseUpdate = {};
+    // signed_pdf_url n'est pas dans le type généré de leases.
+    const updates: LeaseUpdate & { signed_pdf_url?: string } = {};
 
     if (role === 'tenant') {
       updates.tenant_otp_verified_at = signatureData.otp_verified_at;

@@ -1,12 +1,17 @@
 import { supabase, handleQuery } from '../client';
 import type { Database } from '../../lib/database.types';
 
-type Profile = Database['public']['Tables']['profiles']['Row'];
+// Les indicateurs de vérification ne sont pas dans le type généré de profiles : lus s'ils existent.
+type Profile = Database['public']['Tables']['profiles']['Row'] & {
+  oneci_verified?: boolean;
+  cnam_verified?: boolean;
+  identity_verified?: boolean;
+};
 type ProfileUpdate = Database['public']['Tables']['profiles']['Update'];
 
 export const userRepository = {
   async getById(userId: string) {
-    return handleQuery(supabase.from('profiles').select('*').eq('id', userId).maybeSingle());
+    return handleQuery<Profile>(supabase.from('profiles').select('*').eq('id', userId).maybeSingle());
   },
 
   async getByEmail(email: string) {

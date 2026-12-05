@@ -2,7 +2,12 @@ import { Home as HomeIcon, Star } from 'lucide-react';
 import { FormatService } from '@/services/format/formatService';
 import type { Database } from '@/shared/lib/database.types';
 
-type Property = Database['public']['Tables']['properties']['Row'];
+// price / rating / surface : champs affichés mais absents des types générés
+type Property = Database['public']['Tables']['properties']['Row'] & {
+  price?: number | null;
+  rating?: number | null;
+  surface?: number | null;
+};
 
 interface PropertyCardProps {
   property: Property;
@@ -33,7 +38,7 @@ export default function PropertyCard({ property, showBadge, badgeText }: Propert
         
         {/* Price Badge */}
         <div className="absolute top-3 right-3 px-3 py-1 glass rounded-lg text-sm font-semibold text-gray-900 shadow-premium">
-          {FormatService.formatPrice(property.price)}
+          {FormatService.formatCurrency(property.price)}
         </div>
 
         {/* Optional Badge (Nouveau, etc.) */}

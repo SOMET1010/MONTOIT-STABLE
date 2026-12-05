@@ -80,7 +80,7 @@ export function useIncrementPropertyViews() {
 
   return useMutation({
     mutationFn: (propertyId: string) => propertyRepository.incrementViewCount(propertyId),
-    onSuccess: (data, propertyId) => {
+    onSuccess: (_data, propertyId) => {
       queryClient.invalidateQueries({ queryKey: ['property', propertyId] });
     },
   });

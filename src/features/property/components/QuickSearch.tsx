@@ -27,8 +27,7 @@ export default function QuickSearch({ onSearch }: QuickSearchProps) {
   const [useGeolocation, setUseGeolocation] = useState(false);
   const [gettingLocation, setGettingLocation] = useState(false);
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
-  const [searchRadius, setSearchRadius] = useState(GEOLOCATION_SETTINGS.DEFAULT_RADIUS);
-  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [searchRadius, setSearchRadius] = useState<number>(GEOLOCATION_SETTINGS.DEFAULT_RADIUS);
 
   const cities = ['Toutes les villes', ...CITIES];
 

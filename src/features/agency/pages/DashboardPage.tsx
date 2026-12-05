@@ -3,9 +3,8 @@ import { useAuth } from '@/app/providers/AuthProvider';
 import { supabase } from '@/services/supabase/client';
 import {
   Building2, Users, Home, TrendingUp, Coins, UserPlus,
-  Calendar, Phone, Mail, CheckCircle, Clock, AlertCircle, XCircle
+  Calendar, Phone, CheckCircle, Clock, AlertCircle, XCircle
 } from 'lucide-react';
-import SimpleBarChart from '@/shared/ui/charts/SimpleBarChart';
 import SimpleLineChart from '@/shared/ui/charts/SimpleLineChart';
 
 interface Agency {

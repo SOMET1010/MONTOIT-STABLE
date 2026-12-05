@@ -142,7 +142,7 @@ export default function ContractDetailEnhanced() {
       'resilie': { label: 'Résilié', color: 'bg-red-100 text-red-800', icon: AlertCircle }
     };
 
-    const config = statusConfig[status] || statusConfig['brouillon'];
+    const config = statusConfig[status] ?? statusConfig['brouillon']!;
     const Icon = config.icon;
 
     return (
@@ -194,7 +194,6 @@ export default function ContractDetailEnhanced() {
   }
 
   const isOwner = user.id === contract.owner_id;
-  const isTenant = user.id === contract.tenant_id;
 
   return (
     <>

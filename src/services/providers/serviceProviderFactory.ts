@@ -89,7 +89,7 @@ class ServiceProviderFactory {
 
   async callWithFallback<T>(
     serviceCategory: string,
-    operationType: string,
+    _operationType: string,
     callFunction: (provider: ProviderConfig) => Promise<T>,
     options: ProviderCallOptions = {}
   ): Promise<ServiceResponse<T>> {
@@ -97,7 +97,6 @@ class ServiceProviderFactory {
       maxRetries = 3,
       timeout = 30000,
       enableFallback = true,
-      logCost = true,
     } = options;
 
     const providers = await this.getProviders(serviceCategory);
@@ -116,7 +115,7 @@ class ServiceProviderFactory {
     const providersToTry = healthyProviders.length > 0 ? healthyProviders : providers;
 
     for (let i = 0; i < providersToTry.length; i++) {
-      const provider = providersToTry[i];
+      const provider = providersToTry[i]!;
       const startTime = Date.now();
       let lastError: any = null;
 
@@ -134,7 +133,7 @@ class ServiceProviderFactory {
           if (i > 0) {
             await this.logFailover(
               serviceCategory,
-              providersToTry[0].providerId,
+              providersToTry[0]!.providerId,
               provider.providerId,
               `Primary provider failed, switched to ${provider.displayName}`,
               lastError?.message,

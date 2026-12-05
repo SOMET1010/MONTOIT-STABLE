@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/homepage-modern.css';
-import { Search, MapPin, Star, Shield, TrendingUp, Users, CheckCircle, ArrowRight, Sparkles, Home as HomeIcon } from 'lucide-react';
+import { Search, MapPin, Star, Shield, Users, CheckCircle, ArrowRight, Home as HomeIcon } from 'lucide-react';
 import { supabase } from '@/services/supabase/client';
 import type { Database } from '@/shared/lib/database.types';
 import HeroSlideshow from '../components/HeroSlideshow';
@@ -14,7 +14,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [searchCity, setSearchCity] = useState('');
   const [propertyType, setPropertyType] = useState('');
-  const [maxPrice, setMaxPrice] = useState('');
+  const [maxPrice] = useState('');
   const [statsAnimated, setStatsAnimated] = useState(false);
   const statsRef = useRef<HTMLElement>(null);
 
