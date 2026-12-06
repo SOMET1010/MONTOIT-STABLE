@@ -7,7 +7,6 @@
 import { supabase } from '@/services/supabase/client';
 import type { Database } from '@/shared/lib/database.types';
 
-type Payment = Database['public']['Tables']['payments']['Row'];
 type PaymentInsert = Database['public']['Tables']['payments']['Insert'];
 type PaymentUpdate = Database['public']['Tables']['payments']['Update'];
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileText, Download, Eye, X } from 'lucide-react';
+import { FileText, Download, Eye } from 'lucide-react';
 import { generateLeasePDF } from '@/shared/lib/helpers/pdfGenerator';
 
 interface ContractPreviewProps {
@@ -40,7 +40,7 @@ interface ContractPreviewProps {
 }
 
 export default function ContractPreview({ contractData }: ContractPreviewProps) {
-  const [showPreview, setShowPreview] = useState(false);
+  const [, setShowPreview] = useState(false);
   const [generatingPdf, setGeneratingPdf] = useState(false);
 
   const generateAndDownload = async () => {

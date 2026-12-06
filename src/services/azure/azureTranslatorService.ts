@@ -23,9 +23,9 @@ class AzureTranslatorService {
       'translation',
       'translate',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint || 'https://api.cognitive.microsofttranslator.com';
-        const region = provider.keys.region || 'global';
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'] || 'https://api.cognitive.microsofttranslator.com';
+        const region = provider.keys['region'] || 'global';
 
         const params = new URLSearchParams({
           'api-version': '3.0',
@@ -84,9 +84,9 @@ class AzureTranslatorService {
       'translation',
       'detect_language',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint || 'https://api.cognitive.microsofttranslator.com';
-        const region = provider.keys.region || 'global';
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'] || 'https://api.cognitive.microsofttranslator.com';
+        const region = provider.keys['region'] || 'global';
 
         const response = await fetch(
           `${endpoint}/detect?api-version=3.0`,
@@ -136,9 +136,9 @@ class AzureTranslatorService {
       'translation',
       'translate_batch',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint || 'https://api.cognitive.microsofttranslator.com';
-        const region = provider.keys.region || 'global';
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'] || 'https://api.cognitive.microsofttranslator.com';
+        const region = provider.keys['region'] || 'global';
 
         const params = new URLSearchParams({
           'api-version': '3.0',
@@ -197,7 +197,7 @@ class AzureTranslatorService {
       'translation',
       'get_languages',
       async (provider) => {
-        const endpoint = provider.keys.endpoint || 'https://api.cognitive.microsofttranslator.com';
+        const endpoint = provider.keys['endpoint'] || 'https://api.cognitive.microsofttranslator.com';
 
         const response = await fetch(
           `${endpoint}/languages?api-version=3.0&scope=translation`,

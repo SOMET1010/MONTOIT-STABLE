@@ -70,8 +70,8 @@ Deno.serve(async (req: Request) => {
       partner_transaction_id,
       status,
       amount,
-      phone_number,
-      timestamp,
+      phone_number: _phone_number,
+      timestamp: _timestamp,
       error_message,
     } = webhookData;
 

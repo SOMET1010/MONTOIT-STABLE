@@ -5,7 +5,9 @@ import { supabase } from '@/services/supabase/client';
 import type { Database } from '@/shared/lib/database.types';
 import Breadcrumb from '@/shared/components/navigation/Breadcrumb';
 
-type Property = Database['public']['Tables']['properties']['Row'];
+type Property = Database['public']['Tables']['properties']['Row'] & {
+  amenities?: string[] | null;
+};
 
 export default function PropertyDetailPage() {
   const { id } = useParams<{ id: string }>();

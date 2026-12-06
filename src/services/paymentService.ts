@@ -7,10 +7,9 @@ import type {
   MobileMoneyProvider,
   ProviderDetectionResult,
   PaymentCalculation,
-  PaymentErrorCode,
   PaymentError,
 } from '@/shared/types/payment.types';
-import { PROVIDER_PREFIXES, PROVIDER_FEES, PLATFORM_FEE_PERCENTAGE } from '@/shared/types/payment.types';
+import { PROVIDER_PREFIXES, PROVIDER_FEES, PLATFORM_FEE_PERCENTAGE, PaymentErrorCode } from '@/shared/types/payment.types';
 
 export class PaymentService {
   /**
@@ -251,7 +250,7 @@ export class PaymentService {
     if (!amountValidation.valid) {
       return {
         valid: false,
-        error: this.createPaymentError('INVALID_AMOUNT'),
+        error: this.createPaymentError(PaymentErrorCode.INVALID_AMOUNT),
       };
     }
 
@@ -260,7 +259,7 @@ export class PaymentService {
     if (!phoneValidation.valid) {
       return {
         valid: false,
-        error: this.createPaymentError('INVALID_PHONE'),
+        error: this.createPaymentError(PaymentErrorCode.INVALID_PHONE),
       };
     }
 
@@ -270,7 +269,7 @@ export class PaymentService {
       return {
         valid: false,
         error: {
-          code: 'INVALID_PHONE',
+          code: PaymentErrorCode.INVALID_PHONE,
           message: `Ce numéro correspond à ${this.getProviderName(detection.provider)}`,
           retryable: false,
         },

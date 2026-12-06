@@ -1,7 +1,6 @@
 import { supabase, handleQuery } from '../client';
 import type { Database } from '../../lib/database.types';
 
-type Application = Database['public']['Tables']['applications']['Row'];
 type ApplicationInsert = Database['public']['Tables']['applications']['Insert'];
 type ApplicationUpdate = Database['public']['Tables']['applications']['Update'];
 

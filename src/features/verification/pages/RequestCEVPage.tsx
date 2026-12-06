@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Shield,
   Upload,
@@ -441,7 +441,7 @@ export default function RequestCEV() {
                 <ul className="space-y-2 text-sm text-gray-600">
                   {Object.entries(uploadedUrls)
                     .filter(([_, url]) => url)
-                    .map(([key, url]) => (
+                    .map(([key]) => (
                       <li key={key} className="flex items-center gap-2">
                         <CheckCircle className="h-4 w-4 text-green-600" />
                         <span className="capitalize">

@@ -20,7 +20,7 @@ interface VerificationOption {
 }
 
 export default function VerificationSettings() {
-  const { user, profile } = useAuth();
+  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState('');
@@ -135,7 +135,7 @@ export default function VerificationSettings() {
     setSuccess('');
 
     try {
-      const { data, error } = await supabase.rpc('update_verification_preferences', {
+      const { error } = await supabase.rpc('update_verification_preferences', {
         p_enable_oneci: preferences.enable_oneci_verification,
         p_enable_cnam: preferences.enable_cnam_verification,
         p_enable_face: preferences.enable_face_verification,

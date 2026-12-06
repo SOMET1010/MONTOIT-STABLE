@@ -5,6 +5,9 @@ import { Shield, Upload, CheckCircle, AlertCircle, FileText, Camera, Loader, X }
 import Header from '@/app/layout/Header';
 import Footer from '@/app/layout/Footer';
 import VerificationBadge from '@/shared/ui/VerificationBadge';
+
+// Statuts FR stockés vs statuts EN attendus par VerificationBadge : non harmonisés (affichage inchangé).
+const badgeStatus = (status: string) => status as React.ComponentProps<typeof VerificationBadge>['status'];
 import AnsutBadge from '@/features/verification/components/AnsutBadge';
 import SmilelessVerification from '@/shared/ui/SmilelessVerification';
 import NeofaceVerification from '@/shared/ui/NeofaceVerification';
@@ -28,7 +31,7 @@ interface VerificationData {
 }
 
 export default function IdentityVerification() {
-  const { user, profile } = useAuth();
+  const { user } = useAuth();
   const [verification, setVerification] = useState<VerificationData | null>(null);
   const [loading, setLoading] = useState(true);
   const [success, setSuccess] = useState('');
@@ -130,7 +133,7 @@ export default function IdentityVerification() {
     const fileExt = file.name.split('.').pop();
     const fileName = `${user?.id}/${type}_${Date.now()}.${fileExt}`;
 
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from('verification-documents')
       .upload(fileName, file);
 
@@ -181,11 +184,11 @@ export default function IdentityVerification() {
         if (updateError) throw updateError;
       }
 
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/oneci-verification`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/oneci-verification`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({
           cniNumber: oneciNumber,
@@ -240,11 +243,11 @@ export default function IdentityVerification() {
 
       if (updateError) throw updateError;
 
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/cnam-verification`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/cnam-verification`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({
           cnamNumber,
@@ -285,7 +288,7 @@ export default function IdentityVerification() {
         streamRef.current = stream;
       }
       setShowWebcam(true);
-    } catch (err) {
+    } catch {
       setError('Impossible d\'accéder à la caméra. Vérifiez les permissions.');
     }
   };
@@ -340,11 +343,11 @@ export default function IdentityVerification() {
 
       if (updateError) throw updateError;
 
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/smileless-face-verify`, {
+      const response = await fetch(`${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/smileless-face-verify`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`
         },
         body: JSON.stringify({
           action: 'upload_document',
@@ -390,7 +393,7 @@ export default function IdentityVerification() {
     setError(`❌ Vérification NeoFace V2 échouée: ${errorMsg}`);
   };
 
-  const handleSmilelessVerified = async (result: any) => {
+  const handleSmilelessVerified = async (result?: any) => {
     setSuccess(`✅ Vérification faciale réussie avec Smileless! Score: ${(result.matching_score * 100).toFixed(0)}%`);
 
     await supabase
@@ -475,7 +478,7 @@ export default function IdentityVerification() {
                       <span>Étape 1: ONECI</span>
                     </h2>
                     {verification?.oneci_status && (
-                      <VerificationBadge type="oneci" status={verification.oneci_status} />
+                      <VerificationBadge type="oneci" status={badgeStatus(verification.oneci_status)} />
                     )}
                   </div>
 
@@ -622,7 +625,7 @@ export default function IdentityVerification() {
                         <span>Étape 2: CNAM (Optionnel)</span>
                       </h2>
                       {verification?.cnam_status && (
-                        <VerificationBadge type="cnam" status={verification.cnam_status} />
+                        <VerificationBadge type="cnam" status={badgeStatus(verification.cnam_status)} />
                       )}
                     </div>
 
@@ -732,7 +735,7 @@ export default function IdentityVerification() {
                         <span>Étape 3: Reconnaissance faciale</span>
                       </h2>
                       {verification?.face_verification_status && (
-                        <VerificationBadge type="face" status={verification.face_verification_status} />
+                        <VerificationBadge type="face" status={badgeStatus(verification.face_verification_status)} />
                       )}
                     </div>
 

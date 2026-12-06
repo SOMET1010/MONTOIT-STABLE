@@ -1,4 +1,4 @@
-import { Home, Search, User, LogOut, Building2, Sparkles, MessageCircle, Calendar, FileText, Heart, Bell, Key, Award, Wrench, Users, BarChart, ChevronDown, Settings, Menu, X, Shield, Database, Activity, Cog, TestTube, Zap, UserCheck, CheckCircle, FileCheck } from 'lucide-react';
+import { Home, Search, User, LogOut, Building2, MessageCircle, Calendar, FileText, Heart, Bell, Key, Award, Wrench, Users, BarChart, ChevronDown, Settings, Menu, X, Shield, Database, Activity, Cog, TestTube, Zap, UserCheck, CheckCircle, FileCheck } from 'lucide-react';
 import { useAuth } from '@/app/providers/AuthProvider';
 import { useMessageNotifications } from '@/features/messaging';
 import LanguageSelector from '@/shared/ui/LanguageSelector';
@@ -9,7 +9,7 @@ import { supabase } from '@/services/supabase/client';
 export default function Header() {
   const { user, profile, signOut } = useAuth();
   const { unreadCount } = useMessageNotifications();
-  const [verificationStatus, setVerificationStatus] = useState({
+  const [, setVerificationStatus] = useState({
     oneciVerified: false,
     faceVerified: false,
     identityVerified: false

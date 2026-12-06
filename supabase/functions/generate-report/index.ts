@@ -155,7 +155,7 @@ serve(async (req) => {
         }
 
         console.log(`[generate-report] Sending email to ${profile.email}`);
-        const { data: emailResult, error: emailError } = await supabaseAdmin.functions.invoke('send-email', {
+        const { error: emailError } = await supabaseAdmin.functions.invoke('send-email', {
           body: {
             to: profile.email,
             subject: `📊 Rapport ${report_type === 'monthly' ? 'mensuel' : report_type === 'quarterly' ? 'trimestriel' : 'annuel'} - ${period.label}`,

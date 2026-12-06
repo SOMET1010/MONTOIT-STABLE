@@ -1,11 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { supabase } from '@/services/supabase/client';
 import {
   Users,
   Home,
   FileText,
-  MessageSquare,
-  CreditCard,
   Sparkles,
   Download,
   AlertCircle,
@@ -58,7 +56,7 @@ export default function AdminTestDataGenerator() {
         throw new Error('Non authentifié');
       }
 
-      const apiUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-test-data`;
+      const apiUrl = `${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/generate-test-data`;
 
       const response = await fetch(apiUrl, {
         method: 'POST',

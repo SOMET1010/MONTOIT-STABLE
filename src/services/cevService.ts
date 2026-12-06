@@ -224,8 +224,8 @@ class CEVService {
       throw new Error('Utilisateur non authentifié');
     }
 
-    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-    const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+    const supabaseUrl = import.meta.env['VITE_SUPABASE_URL'];
+    const supabaseKey = import.meta.env['VITE_SUPABASE_ANON_KEY'];
 
     const response = await fetch(`${supabaseUrl}/functions/v1/oneci-cev-submit`, {
       method: 'POST',

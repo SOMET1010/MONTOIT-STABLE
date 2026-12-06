@@ -51,7 +51,6 @@ const PROVIDER_INFO = {
 };
 
 export default function MobileMoneyPayment({
-  userId,
   leaseId,
   amount,
   description,
@@ -233,7 +232,7 @@ export default function MobileMoneyPayment({
                   onClick={() => setProvider(key)}
                   className={`p-4 border-2 rounded-xl flex flex-col items-center gap-2 transition-all ${
                     isSelected
-                      ? colorClasses[info.color]
+                      ? colorClasses[info.color as keyof typeof colorClasses]
                       : 'border-gray-300 hover:border-gray-400'
                   }`}
                 >

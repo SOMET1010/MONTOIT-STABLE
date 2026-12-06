@@ -47,6 +47,7 @@ export default function OnboardingTooltip({ steps, onComplete, storageKey }: Onb
   if (!isVisible || steps.length === 0) return null;
 
   const step = steps[currentStep];
+  if (!step) return null;
 
   return (
     <>

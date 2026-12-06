@@ -21,7 +21,7 @@ const TEST_EMAIL = process.env.TEST_EMAIL || 'test@montoit.ci';
 const TEST_PASSWORD = process.env.TEST_PASSWORD || 'TestPassword123!';
 
 // Helper: Attendre et vérifier qu'un élément est visible
-async function waitForElement(page: Page, selector: string, timeout = 5000) {
+async function _waitForElement(page: Page, selector: string, timeout = 5000) {
   await page.waitForSelector(selector, { state: 'visible', timeout });
 }
 
@@ -315,7 +315,7 @@ test.describe('Connexion par Téléphone - Tests de Production', () => {
       await takeScreenshot(page, 'connexion-email-no-regression');
     });
 
-    test('TC-16: Responsive Mobile', async ({ page, viewport }) => {
+    test('TC-16: Responsive Mobile', async ({ page }) => {
       // Tester en mode mobile
       await page.setViewportSize({ width: 375, height: 667 });
       await page.reload();

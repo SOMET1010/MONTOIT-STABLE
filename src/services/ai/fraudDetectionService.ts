@@ -9,16 +9,6 @@ interface FraudRiskAssessment {
   shouldAlert: boolean;
 }
 
-interface UserProfile {
-  id: string;
-  created_at: string;
-  full_name: string | null;
-  phone: string | null;
-  avatar_url: string | null;
-  oneci_verified: boolean;
-  cnam_verified: boolean;
-  face_verified: boolean;
-}
 
 export class FraudDetectionService {
   static async assessUserRisk(userId: string): Promise<FraudRiskAssessment> {
@@ -178,7 +168,7 @@ export class FraudDetectionService {
   }
 
   private static async assessMessagePattern(
-    userId: string
+    _userId: string
   ): Promise<{ score: number; factors: string[] }> {
     let score = 0;
     const factors: string[] = [];

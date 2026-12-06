@@ -327,8 +327,8 @@ Inclus des détails réalistes pour Abidjan avec vocabulaire ivoirien.`;
         place_of_birth: commune,
         gender: personName.gender === 'male' ? 'M' : 'F',
       },
-      issue_date: issueDate.toISOString().split('T')[0],
-      expiry_date: expiryDate.toISOString().split('T')[0],
+      issue_date: issueDate.toISOString().split('T')[0]!,
+      expiry_date: expiryDate.toISOString().split('T')[0]!,
       watermark: {
         text: 'COPIE NON CONFORME - DOCUMENT DE TEST',
         style: rules.watermark_style,
@@ -455,7 +455,7 @@ Génère une conversation naturelle avec expressions ivoiriennes.`;
       const reference = `${method.replace(/\s/g, '').toUpperCase()}-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
 
       payments.push({
-        date: paymentDate.toISOString().split('T')[0],
+        date: paymentDate.toISOString().split('T')[0]!,
         amount: monthlyRent,
         method,
         reference,

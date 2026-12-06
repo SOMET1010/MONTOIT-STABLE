@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Upload, FileText, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
+import { Upload, FileText, CheckCircle, AlertCircle } from 'lucide-react';
 import { supabase } from '@/services/supabase/client';
 
 interface ContractAnnexesProps {
@@ -76,7 +76,7 @@ export default function ContractAnnexes({ contractId, onUploadComplete }: Contra
       const fileExt = file.name.split('.').pop();
       const fileName = `${contractId}/${annexId}_${Date.now()}.${fileExt}`;
 
-      const { data: uploadData, error: uploadError } = await supabase.storage
+      const { error: uploadError } = await supabase.storage
         .from('contracts')
         .upload(fileName, file, {
           cacheControl: '3600',

@@ -68,6 +68,7 @@ export default function ImageGallery({ images, propertyTitle }: ImageGalleryProp
   const handleDownload = async () => {
     try {
       const image = galleryImages[selectedImage];
+      if (!image) throw new Error('Image introuvable');
       const response = await fetch(image);
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
@@ -79,7 +80,7 @@ export default function ImageGallery({ images, propertyTitle }: ImageGalleryProp
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
       toast.success('Image téléchargée !');
-    } catch (error) {
+    } catch {
       toast.error('Erreur lors du téléchargement');
     }
   };

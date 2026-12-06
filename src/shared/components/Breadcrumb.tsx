@@ -272,7 +272,7 @@ export const BreadcrumbCompact: React.FC<BreadcrumbProps> = (props) => {
   }
   
   // Sur mobile, afficher seulement le dernier item avec un bouton retour
-  const lastItem = breadcrumbItems[breadcrumbItems.length - 1];
+  const lastItem = breadcrumbItems[breadcrumbItems.length - 1]!;
   const previousItem = breadcrumbItems[breadcrumbItems.length - 2];
   
   return (

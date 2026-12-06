@@ -11,7 +11,6 @@ interface SmilelessVerificationProps {
 }
 
 const SmilelessVerification: React.FC<SmilelessVerificationProps> = ({
-  userId,
   cniPhotoUrl,
   onVerified,
   onFailed,

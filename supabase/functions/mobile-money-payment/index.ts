@@ -167,7 +167,7 @@ async function processWavePayment(
   phoneNumber: string,
   amount: number,
   reference: string,
-  description: string
+  _description: string
 ): Promise<any> {
   const response = await fetch('https://api.wave.com/v1/checkout/sessions', {
     method: 'POST',

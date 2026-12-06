@@ -30,8 +30,8 @@ class AzureFormsService {
       'document_extraction',
       'extract_id',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'];
 
         const analyzeResponse = await fetch(
           `${endpoint}/formrecognizer/documentModels/prebuilt-idDocument:analyze?api-version=2023-07-31`,
@@ -119,8 +119,8 @@ class AzureFormsService {
       'document_extraction',
       'extract_id',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'];
 
         const imageBuffer = await imageBlob.arrayBuffer();
 
@@ -209,8 +209,8 @@ class AzureFormsService {
       'document_extraction',
       'extract_receipt',
       async (provider) => {
-        const apiKey = provider.keys.api_key;
-        const endpoint = provider.keys.endpoint;
+        const apiKey = provider.keys['api_key'] ?? '';
+        const endpoint = provider.keys['endpoint'];
 
         const analyzeResponse = await fetch(
           `${endpoint}/formrecognizer/documentModels/prebuilt-receipt:analyze?api-version=2023-07-31`,

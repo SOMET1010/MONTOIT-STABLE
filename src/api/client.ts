@@ -41,7 +41,8 @@ export async function handleQuery<T>(
         details: error as any,
         hint: '',
         code: 'UNKNOWN_ERROR',
-      },
+        name: 'PostgrestError',
+      } as PostgrestError,
     };
   }
 }
@@ -50,7 +51,7 @@ export async function handleQuery<T>(
  * Helper to handle paginated queries
  */
 export async function handlePaginatedQuery<T>(
-  queryBuilder: ReturnType<typeof supabase.from>,
+  queryBuilder: { range(from: number, to: number): PromiseLike<{ data: T[] | null; error: PostgrestError | null; count: number | null }> },
   page: number = 1,
   pageSize: number = 12
 ): Promise<PaginatedResponse<T>> {

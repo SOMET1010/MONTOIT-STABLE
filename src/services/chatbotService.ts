@@ -226,13 +226,13 @@ Si tu ne connais pas une réponse, dis-le honnêtement et propose de contacter l
         { role: 'user', content: userMessage },
       ];
 
-      const functionUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-chatbot`;
+      const functionUrl = `${import.meta.env['VITE_SUPABASE_URL']}/functions/v1/ai-chatbot`;
 
       const response = await fetch(functionUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+          'Authorization': `Bearer ${import.meta.env['VITE_SUPABASE_ANON_KEY']}`,
         },
         body: JSON.stringify({
           messages,

@@ -1,4 +1,4 @@
-import { Building2, Mail, Phone, MapPin, Shield, Heart, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, Heart } from 'lucide-react';
 
 export default function Footer() {
   return (

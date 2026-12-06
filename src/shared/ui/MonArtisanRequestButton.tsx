@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Wrench, Send, X, Calendar, Coins, Clock } from 'lucide-react';
-import { monartisanService } from '../services/monartisanService';
+import { monartisanService } from '@/services/monartisanService';
 
 interface MonArtisanRequestButtonProps {
   maintenanceRequestId: string;

@@ -3,7 +3,6 @@ import { useAuth } from '@/app/providers/AuthProvider';
 import { supabase } from '@/services/supabase/client';
 import {
   Settings,
-  Save,
   AlertTriangle,
   CheckCircle,
   Power,
@@ -154,10 +153,9 @@ export default function AdminServiceConfiguration() {
   }
 
   const groupedConfigs: GroupedConfigs = configs.reduce((acc, config) => {
-    if (!acc[config.service_name]) {
-      acc[config.service_name] = [];
-    }
-    acc[config.service_name].push(config);
+    const group = acc[config.service_name] ?? [];
+    group.push(config);
+    acc[config.service_name] = group;
     return acc;
   }, {} as GroupedConfigs);
 

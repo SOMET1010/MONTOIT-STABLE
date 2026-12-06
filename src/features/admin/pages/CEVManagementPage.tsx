@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Shield,
   Search,
-  Filter,
   Download,
   CheckCircle,
   XCircle,
@@ -22,7 +21,7 @@ export default function AdminCEVManagement() {
   const [filteredRequests, setFilteredRequests] = useState<CEVRequest[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
-  const [analytics, setAnalytics] = useState<any[]>([]);
+  const [, setAnalytics] = useState<any[]>([]);
 
   useEffect(() => {
     loadData();

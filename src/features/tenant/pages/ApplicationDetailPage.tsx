@@ -1,13 +1,20 @@
 import { useState, useEffect } from 'react';
-import { ArrowLeft, User, Mail, Phone, MapPin, Shield, CheckCircle, XCircle, Award, Clock, FileText, TrendingUp } from 'lucide-react';
+import { ArrowLeft, User, Mail, Phone, MapPin, Shield, CheckCircle, XCircle, Award, Clock, FileText } from 'lucide-react';
 import { supabase } from '@/services/supabase/client';
 import { useAuth } from '@/app/providers/AuthProvider';
 import { ScoringService, ScoreBreakdown } from '@/services/scoringService';
 import type { Database } from '@/shared/lib/database.types';
 
-type Application = Database['public']['Tables']['rental_applications']['Row'];
+type Application = Database['public']['Tables']['rental_applications']['Row'] & {
+  applicant_id?: string;
+  application_score: number;
+  cover_letter?: string | null;
+};
 type Property = Database['public']['Tables']['properties']['Row'];
-type Profile = Database['public']['Tables']['profiles']['Row'];
+type Profile = Database['public']['Tables']['profiles']['Row'] & {
+  oneci_verified?: boolean | null;
+  cnam_verified?: boolean | null;
+};
 
 export default function ApplicationDetail() {
   const { user } = useAuth();

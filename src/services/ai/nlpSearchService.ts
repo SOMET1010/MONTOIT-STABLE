@@ -158,7 +158,7 @@ Réponds uniquement avec le JSON, sans texte supplémentaire.`,
 
     const bedroomMatch = query.match(/(\d+)\s*(chambre|pièce|bedroom)/i);
     if (bedroomMatch) {
-      criteria.bedrooms = parseInt(bedroomMatch[1]);
+      criteria.bedrooms = parseInt(bedroomMatch[1]!);
     }
 
     if (lowerQuery.includes('parking')) criteria.has_parking = true;

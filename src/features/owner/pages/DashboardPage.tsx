@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
-import { Plus, Home, Eye, Calendar, TrendingUp, Edit, ExternalLink, Award, Filter, Coins, MessageSquare, Users, Clock, BarChart3, TrendingDown, Wrench, FileText } from 'lucide-react';
+import { Plus, Home, Eye, Calendar, Edit, ExternalLink, Award, Filter, Coins, MessageSquare, Clock, BarChart3, Wrench, FileText } from 'lucide-react';
 import { supabase } from '@/services/supabase/client';
 import { useAuth } from '@/app/providers/AuthProvider';
 import { ScoringService } from '@/services/scoringService';
 import type { Database } from '@/shared/lib/database.types';
 
 type Property = Database['public']['Tables']['properties']['Row'];
-type Application = Database['public']['Tables']['rental_applications']['Row'];
+// application_score est trié/affiché mais absent du type généré de rental_applications.
+type Application = Database['public']['Tables']['rental_applications']['Row'] & { application_score: number };
 
 export default function OwnerDashboard() {
   const { user, profile } = useAuth();
@@ -26,7 +27,7 @@ export default function OwnerDashboard() {
     projectedRevenue: 0,
   });
   const [revenueHistory, setRevenueHistory] = useState<{month: string, revenue: number}[]>([]);
-  const [upcomingPayments, setUpcomingPayments] = useState<any[]>([]);
+  const [, setUpcomingPayments] = useState<any[]>([]);
   const [upcomingVisitsData, setUpcomingVisitsData] = useState<any[]>([]);
 
   useEffect(() => {

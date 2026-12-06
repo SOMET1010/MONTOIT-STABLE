@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Shield, Search, Save, AlertCircle, CheckCircle, User, Crown, Building2, Users as UsersIcon, UserCheck } from 'lucide-react';
 import { supabase } from '@/services/supabase/client';
-import { useAuth } from '@/app/providers/AuthProvider';
 
 interface UserProfile {
   id: string;
@@ -15,7 +14,6 @@ interface UserProfile {
 }
 
 export default function AdminUserRoles() {
-  const { user } = useAuth();
   const [searchEmail, setSearchEmail] = useState('');
   const [foundUser, setFoundUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(false);
@@ -100,7 +98,7 @@ export default function AdminUserRoles() {
 
     try {
       // Construire la liste des rôles
-      let rolesToSave = [...selectedRoles];
+      const rolesToSave = [...selectedRoles];
 
       if (makeAdmin && !rolesToSave.includes('admin')) {
         rolesToSave.push('admin');

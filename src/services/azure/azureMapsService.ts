@@ -33,7 +33,7 @@ class AzureMapsService {
       'maps',
       'geocode',
       async (provider) => {
-        const subscriptionKey = provider.keys.subscription_key;
+        const subscriptionKey = provider.keys['subscription_key'];
 
         const response = await fetch(
           `https://atlas.microsoft.com/search/address/json?api-version=1.0&subscription-key=${subscriptionKey}&query=${encodeURIComponent(address)}`,
@@ -79,7 +79,7 @@ class AzureMapsService {
       'maps',
       'reverse_geocode',
       async (provider) => {
-        const subscriptionKey = provider.keys.subscription_key;
+        const subscriptionKey = provider.keys['subscription_key'];
 
         const response = await fetch(
           `https://atlas.microsoft.com/search/address/reverse/json?api-version=1.0&subscription-key=${subscriptionKey}&query=${latitude},${longitude}`,
@@ -128,7 +128,7 @@ class AzureMapsService {
       'maps',
       'calculate_route',
       async (provider) => {
-        const subscriptionKey = provider.keys.subscription_key;
+        const subscriptionKey = provider.keys['subscription_key'];
 
         const originStr = `${origin[0]},${origin[1]}`;
         const destinationStr = `${destination[0]},${destination[1]}`;
@@ -191,7 +191,7 @@ class AzureMapsService {
       'maps',
       'search_nearby',
       async (provider) => {
-        const subscriptionKey = provider.keys.subscription_key;
+        const subscriptionKey = provider.keys['subscription_key'];
 
         const response = await fetch(
           `https://atlas.microsoft.com/search/nearby/json?api-version=1.0&subscription-key=${subscriptionKey}&lat=${latitude}&lon=${longitude}&radius=${radius}&query=${encodeURIComponent(query)}`,
@@ -233,7 +233,7 @@ class AzureMapsService {
       'maps',
       'search_address',
       async (provider) => {
-        const subscriptionKey = provider.keys.subscription_key;
+        const subscriptionKey = provider.keys['subscription_key'];
 
         const response = await fetch(
           `https://atlas.microsoft.com/search/address/json?api-version=1.0&subscription-key=${subscriptionKey}&query=${encodeURIComponent(query)}&countrySet=${countryCode}&limit=10`,

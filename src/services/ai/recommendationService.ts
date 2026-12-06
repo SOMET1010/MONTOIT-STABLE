@@ -132,7 +132,7 @@ export class RecommendationService {
   }
 
   private static async calculateRecommendationScores(
-    userId: string,
+    _userId: string,
     activity: any[],
     favorites: string[]
   ): Promise<RecommendationScore[]> {
@@ -155,9 +155,6 @@ export class RecommendationService {
         reasons.push('Similaire à vos favoris');
       }
 
-      const viewedProperties = activity
-        .filter((a) => a.action_type === 'view')
-        .map((a) => a.property_id);
 
       const viewedCities = activity
         .filter((a) => a.action_type === 'view')

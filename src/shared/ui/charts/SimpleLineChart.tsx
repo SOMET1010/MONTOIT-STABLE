@@ -80,7 +80,7 @@ export default function SimpleLineChart({
         {data.map((item, index) => (
           <text
             key={index}
-            x={points[index].x}
+            x={points[index]!.x}
             y={height - 5}
             textAnchor="middle"
             className="text-xs fill-gray-600"
